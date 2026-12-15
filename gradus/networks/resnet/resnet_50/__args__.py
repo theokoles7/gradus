@@ -1,6 +1,6 @@
-"""# gradus.networks.resnet.resnet_50
+"""# gradus.networks.resnet.resnet_50.args
 
-Argument definitions & parsing for 50-layer residual network.
+Argument definitions & parsing for 50-layer residual neural network.
 """
 
 __all__ = ["ResNet50Config"]

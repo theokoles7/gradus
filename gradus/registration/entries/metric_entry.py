@@ -1,44 +1,47 @@
 """# gradus.registration.entries.metric_entry
 
-Defines structure & utility of metric registration entry.
+Metric registration entry implementation.
 """
 
 __all__ = ["MetricEntry"]
 
-from typing                     import Callable, List, Type, TYPE_CHECKING
+from typing                                 import List, Optional, Type, TYPE_CHECKING
 
-from gradus.registration.core   import Entry
+from gradus.configuration                   import MetricConfig
+from gradus.registration.entries.__base__   import Entry
 
-if TYPE_CHECKING:
-    from gradus.configuration   import MetricConfig
-    from gradus.curricula       import Metric
+if TYPE_CHECKING: from gradus.metrics       import MetricT
 
 class MetricEntry(Entry):
     """# Metric Registration Entry"""
 
     def __init__(self,
         id:     str,
-        cls:    Type["Metric"],
-        config: "MetricConfig",
-        tags:   List[str] =     []
+        cls:    "MetricT",
+        config: Type[MetricConfig],
+        tags:   Optional[List[str]]
     ):
         """# Instantiate Metric Registration Entry.
 
         ## Args:
-            * id        (str):          Metric identifier.
-            * cls       (Type[Metric]): Metric class.
-            * config    (MetricConfig): Metric configuration handler.
-            * tags      (List[str]):    Taxonomical keywords applicable to metric.
+            * id        (str):                  Metric identifier.
+            * cls       (MetricT):              Metric class.
+            * config    (Type[MetricConfig]):   Metric configuration & argument handler class.
+            * tags      (List[str] | None):     Taxonomical descriptors/key words.
         """
         # Initialize entry.
-        super(MetricEntry, self).__init__(id = id, config = config, tags = tags)
+        super(MetricEntry, self).__init__(
+            id =        id,
+            config =    config,
+            tags =      tags
+        )
 
         # Define properties.
-        self._cls_: Type["Metric"] =    cls
+        self._cls_: "MetricT" =   cls
 
     # PROPERTIES ===================================================================================
 
     @property
-    def cls(self) -> Type["Metric"]:
+    def cls(self) -> "MetricT":
         """# Metric Class"""
         return self._cls_

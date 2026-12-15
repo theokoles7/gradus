@@ -1,45 +1,49 @@
 """# gradus.registration.entries.dataset_entry
 
-Defines structure & utility of dataset registration entry.
+Dataset registration entry implementation.
 """
 
 __all__ = ["DatasetEntry"]
 
-from typing                     import List, Type, TYPE_CHECKING
+from typing                                 import List, Optional, Type, TYPE_CHECKING
 
-from gradus.registration.core   import Entry
+from gradus.configuration                   import DatasetConfig
+from gradus.registration.entries.__base__   import Entry
 
-# Defer until runtime.
 if TYPE_CHECKING:
-    from gradus.configuration   import DatasetConfig
-    from gradus.datasets        import Dataset
+
+    from gradus.datasets                    import DatasetT
 
 class DatasetEntry(Entry):
     """# Dataset Registration Entry"""
 
     def __init__(self,
-        id:     str,
-        cls:    Type["Dataset"],
-        config: Type["DatasetConfig"],
-        tags:   List[str] =             []
+        id:             str,
+        cls:            "DatasetT",
+        config:         Type[DatasetConfig],
+        tags:           Optional[List[str]]
     ):
         """# Instantiate Dataset Registration Entry.
 
         ## Args:
             * id        (str):                  Dataset identifier.
-            * cls       (Type[Dataset]):        Dataset class.
-            * config    (Type[DatasetConfig]):  Dataset configuration.
-            * tags      (List[str]):            Taxonomical keywords applicable to dataset.
+            * cls       (DatasetT):             Dataset class.
+            * config    (Type[DatasetConfig]):  Dataset configuration & argument handler class.
+            * tags      (List[str] | None):     Taxonomical descriptors/key words.
         """
         # Initialize entry.
-        super(DatasetEntry, self).__init__(id = id, config = config, tags = tags)
+        super(DatasetEntry, self).__init__(
+            id =        id,
+            config =    config,
+            tags =      tags
+        )
 
         # Define properties.
-        self._cls_: Type["Dataset"] = cls
+        self._cls_: "DatasetT" =   cls
 
     # PROPERTIES ===================================================================================
 
     @property
-    def cls(self) -> Type["Dataset"]:
+    def cls(self) -> "DatasetT":
         """# Dataset Class"""
         return self._cls_

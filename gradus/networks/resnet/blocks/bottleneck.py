@@ -1,6 +1,6 @@
-"""# gradus.networks.resnet.bottleneck
+"""# gradus.networks.resnet.blocks.bottleneck
 
-ResNet (Residual Neural Network) bottleneck block implementation.
+Residual Neural Network bottleneck block component implementation.
 """
 
 __all__ = ["ResNetBottleneck"]
@@ -16,13 +16,13 @@ from torch.nn.init      import constant_
 from gradus.utilities   import get_logger
 
 class ResNetBottleneck(Module):
-    """# Residual Neural Network Bottleneck Block"""
+    """# Residual Neural Network Bottleneck"""
 
-    # Initialize block ID counter.
+    # Initialize bottleneck ID counter.
     block_id:   count = count()
 
-    # Define expansion property.
-    expansion:  int =   4
+    # Declare expansion property.
+    expansion:  int =   1
 
     def __init__(self,
         in_planes:  int,
@@ -30,31 +30,30 @@ class ResNetBottleneck(Module):
         stride:     int =               1,
         downsample: Optional[Module] =  None
     ):
-        """# Instantiate ResNet Bottleneck Block.
+        """# Instantiate Residual Neural Network Bottleneck Block.
 
         ## Args:
             * in_planes     (int):              Number of input feature channels.
-            * planes        (int):              Base number of feature channels for the bottleneck.
-                                                The block outputs `planes * expansion` channels.
-            * stride        (int):              Stride applied for spatial downsampling. In the
-                                                Bottleneck design, this stride is applied on the 3x3 
-                                                convolution. Defaults to 1.
-            * downsample    (Module | None):    Module applied to identity (skip) connection when
+            * planes        (int):              Number of output feature channels produced by block 
+                                                before expansion.
+            * stride        (int):              Stride applied in first convolution of block. Used 
+                                                for spatial downsampling. Defaults to 1.
+            * downsample    (Module | None):    Module applied to identity (skip) connection when 
                                                 input and output dimensions differ. Defaults to 
                                                 None.
         """
         # Initialize module.
         super(ResNetBottleneck, self).__init__()
 
-        # If invalid arguments are provided...
-        if (stride != 1 or in_planes != planes * self.expansion) and downsample is None:
+        # Downsampling is required for mismatched input/output planes...
+        if (stride != 1 or in_planes != planes) and downsample is None:
 
-            # Report invalid configuration.
+            # Report invalid configuration in such a case.
             raise   ValueError(
-                        "Downsample layer must be provided when "
-                        "stride != 1 or when in_planes != planes"
+                        """Downsampling layer must be provided when stride != 1 or when in_planes 
+                        != planes"""
                     )
-        
+
         # Initialize logger.
         self.__logger__:    Logger =            get_logger(f"resnet-bottleneck-{next(self.block_id)}")
 

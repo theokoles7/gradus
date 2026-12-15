@@ -1,7 +1,9 @@
 """# gradus.commands.train.args
 
-Argument definitions & parsing for train command.
+Argument definitions & parsing for `train` command.
 """
+
+__all__ = ["TrainConfig"]
 
 from argparse               import ArgumentParser
 from typing                 import override
@@ -9,7 +11,7 @@ from typing                 import override
 from gradus.configuration   import CommandConfig
 
 class TrainConfig(CommandConfig):
-    """# Training Process Configuration"""
+    """# Training Command Configuration"""
 
     def __init__(self):
         """# Instantiate Training Command Configuration."""
@@ -33,23 +35,15 @@ class TrainConfig(CommandConfig):
             * parser    (ArgumentParser):   Parser to whom arguments will be attributed.
         """
         from argparse               import _SubParsersAction
+
         from gradus.registration    import NETWORK_REGISTRY
-        
+
         parser.add_argument(
             "--epochs",
             dest =      "epochs",
             type =      int,
-            default =   200,
-            help =      """Number of training/validation epochs to administer. Defaults to 200."""
-        )
-
-        parser.add_argument(
-            "--output-path",
-            dest =      "output_path",
-            type =      str,
-            default =   "results",
-            help =      """Path at which training results will be written. Defaults to 
-                        "./results/"."""
+            default =   100,
+            help =      """Number of training/validation epochs to administer. Defaults to 100."""
         )
 
         parser.add_argument(
@@ -67,6 +61,24 @@ class TrainConfig(CommandConfig):
             choices =   ["auto", "cpu", "cuda"],
             default =   "auto",
             help =      """Hardware device upon which data will be processed. Defaults to "auto"."""
+        )
+
+        parser.add_argument(
+            "--output-path",
+            dest =      "output_path",
+            type =      str,
+            default =   "results",
+            help =      """Path at which training results will be written. Defaults to 
+                        "./results/"."""
+        )
+
+        parser.add_argument(
+            "--cache-path",
+            dest =      "cache_path",
+            type =      str,
+            default =   ".cache",
+            help =      """Path at which training artifacts will be cached. Defaults to 
+                        "./.cache/"."""
         )
 
         # Create subparser.

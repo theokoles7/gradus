@@ -1,9 +1,9 @@
 """# gradus.commands.version.args
 
-Argument definitions & parsing for version command.
+Argument definitions & parsing for `version` command.
 """
 
-__all__ = ["VersionConfig"]
+__all__ = ["parse_version_arguments"]
 
 from argparse               import ArgumentParser
 from typing                 import override
@@ -26,8 +26,8 @@ class VersionConfig(CommandConfig):
     def _define_arguments_(self,
         parser: ArgumentParser
     ) -> None:
-        """# Define Parser Arguments.
-        
+        """# Define Version Command Arguments.
+
         **NOTE**: Version command does not utilize any arguments.
         """
         pass

@@ -1,6 +1,6 @@
-"""# gradus.networks.resnet.resnet_18
+"""# gradus.networks.resnet.resnet_18.args
 
-Argument definitions & parsing for 18-layer residual network.
+Argument definitions & parsing for 18-layer residual neural network.
 """
 
 __all__ = ["ResNet18Config"]

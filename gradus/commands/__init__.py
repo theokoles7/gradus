@@ -1,4 +1,4 @@
 """# gradus.commands
 
-Implementations of Gradus command processes.
+Command process implementations.
 """

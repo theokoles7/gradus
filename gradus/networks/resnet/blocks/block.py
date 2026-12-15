@@ -1,6 +1,6 @@
-"""# gradus.networks.resnet.block
+"""# gradus.networks.resnet.blocks.block
 
-ResNet (Residual Neural Network) basic block implementation.
+Residual Neural Network basic block component implementation.
 """
 
 __all__ = ["ResNetBlock"]
@@ -21,7 +21,7 @@ class ResNetBlock(Module):
     # Initialize block ID counter.
     block_id:   count = count()
 
-    # Define expansion property.
+    # Declare expansion property.
     expansion:  int =   1
 
     def __init__(self,
@@ -30,7 +30,7 @@ class ResNetBlock(Module):
         stride:     int =               1,
         downsample: Optional[Module] =  None
     ):
-        """# Instantiate ResNet Block.
+        """# Instantiate Residual Neural Network Block.
 
         ## Args:
             * in_planes     (int):              Number of input feature channels.
@@ -45,13 +45,13 @@ class ResNetBlock(Module):
         # Initialize module.
         super(ResNetBlock, self).__init__()
 
-        # If invalid arguments are provided...
+        # Downsampling is required for mismatched input/output planes...
         if (stride != 1 or in_planes != planes) and downsample is None:
 
-            # Report invalid configuration.
+            # Report invalid configuration in such a case.
             raise   ValueError(
-                        "Downsample layer must be provided when "
-                        "stride != 1 or when in_planes != planes"
+                        """Downsampling layer must be provided when stride != 1 or when in_planes 
+                        != planes"""
                     )
 
         # Initialize logger.
@@ -69,20 +69,20 @@ class ResNetBlock(Module):
                                                     dilation =      1
                                                 )
         self._conv2_:       Conv2d =            Conv2d(
-                                                    in_channels =   planes,
-                                                    out_channels =  planes,
-                                                    stride =        1,
-                                                    kernel_size =   3,
-                                                    padding =       1,
-                                                    groups =        1,
-                                                    bias =          False,
-                                                    dilation =      1
+                                                    in_channels =       planes,
+                                                    out_channels =      planes,
+                                                    stride =            1,
+                                                    kernel_size =       3,
+                                                    padding =           1,
+                                                    groups =            1,
+                                                    bias =              False,
+                                                    dilation =          1
                                                 )
         self._bn1_:         BatchNorm2d =       BatchNorm2d(num_features = planes)
         self._bn2_:         BatchNorm2d =       BatchNorm2d(num_features = planes)
         self._relu_:        ReLU =              ReLU(inplace = True)
         self._downsample_:  Optional[Module] =  downsample
-        
+
         # Debug initialization.
         self.__logger__.debug(f"Initialized {self}")
 
@@ -91,7 +91,7 @@ class ResNetBlock(Module):
     def forward(self,
         X:  Tensor
     ) -> Tensor:
-        """# Forward Pass Through Network.
+        """# Forward Pass Through Residual Network Block.
 
         ## Args:
             * X (Tensor):   Input tensor.
@@ -108,11 +108,11 @@ class ResNetBlock(Module):
         # Perform residual skip connection (with downsampling if configured).
         X_2 +=              X if self._downsample_ is None else self._downsample_(X)
 
-        # Final non-linearity.
+        # Perform final non-linearity.
         return self._relu_(X_2)
-    
+
     def zero_init(self) -> None:
-        """# Initialize Batch Normalization with Zero Weights."""
+        """# Initialize Batch Normalization Layer with Zero Weights."""
         # If batch normalization weights are not None...
         if self._bn2_.weight is not None:
 

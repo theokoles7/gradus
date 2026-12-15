@@ -1,6 +1,6 @@
 """# gradus.networks.resnet.resnet_34
 
-Residual Network (34 layers) module.
+34-layer residual neural network module.
 """
 
 __all__ = ["ResNet34"]

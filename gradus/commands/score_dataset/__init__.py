@@ -1,10 +1,15 @@
 """# gradus.commands.score_dataset
 
-Dataset & image complexity analysis command module.
+Dataset scoring command module.
 """
 
 __all__ =   [
-                "score_dataset",
-            ]
+    # Config
+    "ScoreDatasetConfig",
 
-from gradus.commands.score_dataset.__main__ import score_dataset_entry_point as score_dataset
+    # Entry Point
+    "score_dataset_entry_point",
+]
+
+from gradus.commands.score_dataset.__args__ import ScoreDatasetConfig
+from gradus.commands.score_dataset.__main__ import score_dataset_entry_point

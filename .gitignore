@@ -1,31 +1,18 @@
-# Build files
+# Build
 build
 __pycache__
 *.egg-info
 
-# Workspace files
+# Workspace
 .vscode
 .idea
-gradus-env/
 
-# Model checkpoints
-checkpoints/
-
-# Datasets
-.data/
+# Cache
+.cache
 
 # Logs
 logs/
 *.log
 
-# Output & reports
-.cache/
-analysis/
-output/
-results/
-*.png
-*.csv
-
-# Scratch files
-# *scratch*
-.test/
+# Scratch
+*scratch*

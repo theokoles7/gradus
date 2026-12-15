@@ -1,6 +1,6 @@
 """# gradus.commands.version.main
 
-Main process entry point for version command.
+Main process entry point for `gradus version` command.
 """
 
 __all__ = ["version_entry_point"]
@@ -14,8 +14,18 @@ from gradus.registration                import register_command
 )
 def version_entry_point(*args, **kwargs) -> None:
     """# Display Package Version Information."""
-    # Import banner.
-    from gradus.utilities   import BANNER
+    # Deferred import.
+    from importlib.metadata import version
 
     # Display banner.
-    print(BANNER[1:])
+    print(f"""\
+    \r+====================================================+
+    \r|  ██████╗ ██████╗  █████╗ ██████╗ ██╗   ██╗███████╗ |
+    \r| ██╔════╝ ██╔══██╗██╔══██╗██╔══██╗██║   ██║██╔════╝ |
+    \r| ██║  ███╗██████╔╝███████║██║  ██║██║   ██║███████╗ |
+    \r| ██║   ██║██╔══██╗██╔══██║██║  ██║██║   ██║╚════██║ |
+    \r| ╚██████╔╝██║  ██║██║  ██║██████╔╝╚██████╔╝███████║ |
+    \r|  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝  ╚═════╝ ╚══════╝ |
+    \r+____________________________________________________+
+    \r| Copyright (C) 2026 Gabriel C. Trahan {f"v{version('gradus')}":>13} |
+    \r+====================================================+""")

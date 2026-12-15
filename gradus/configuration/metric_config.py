@@ -1,6 +1,6 @@
 """# gradus.configuration.metric_config
 
-Sample metric configuration & parsing handler implementation.
+Abstract metric configuration & argument handling protocol.
 """
 
 __all__ = ["MetricConfig"]
@@ -8,23 +8,28 @@ __all__ = ["MetricConfig"]
 from argparse                       import ArgumentParser
 from typing                         import override
 
-from gradus.configuration.protocol  import Config
+from gradus.configuration.__base__  import Config
 
 class MetricConfig(Config):
-    """# Sample Metric Configuration & Argument Handler."""
+    """# Curriculum Metric Configuration & Argument Handler"""
 
     def __init__(self,
         name:   str,
         help:   str
     ):
-        """# Instantiate Metric Configuration.
+        """# Instantiate Curriculum Metric Configuration & Argument Handler.
 
         ## Args:
-            * name  (str):  Sample metric identifier.
-            * help  (str):  Description of sample metric.
+            * name  (str):  Metric identifier.
+            * help  (str):  Description of metric.
         """
         # Initialize configuration.
-        super(MetricConfig, self).__init__(parser_id = name, parser_help = help)
+        super(MetricConfig, self).__init__(
+            parser_id =         name,
+            parser_help =       help,
+            subparser_title =   "rank-id",
+            subparser_help =    """Ranking by which samples will be sorted."""
+        )
 
     # HELPERS ======================================================================================
 
@@ -33,8 +38,16 @@ class MetricConfig(Config):
         parser: ArgumentParser
     ) -> None:
         """# Define Metric Arguments.
-
+        
         ## Args:
             * parser    (ArgumentParser):   Parser to whom arguments will be attributed.
         """
-        pass
+        from argparse               import _SubParsersAction
+
+        from gradus.registration    import RANK_REGISTRY
+        
+        # Create subparser.
+        subparser:  _SubParsersAction = self._create_subparser_(parser = parser)
+
+        # Register ranks.
+        RANK_REGISTRY.register_configurations(subparser = subparser)

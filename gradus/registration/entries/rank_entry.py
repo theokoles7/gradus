@@ -1,43 +1,47 @@
 """# gradus.registration.entries.rank_entry
 
-Define structure & utility of rank registration entry.
+Rank registration entry implementation.
 """
 
 __all__ = ["RankEntry"]
 
-from typing                     import Callable, List, Type, TYPE_CHECKING
+from typing                                 import List, Optional, Type, TYPE_CHECKING
 
-from gradus.registration.core   import Entry
+from gradus.configuration                   import RankConfig
+from gradus.registration.entries.__base__   import Entry
 
-# Defer until runtime.
-if TYPE_CHECKING:
-
-    from gradus.curricula.ranks import Rank
+if TYPE_CHECKING: from gradus.ranks         import RankT
 
 class RankEntry(Entry):
     """# Rank Registration Entry"""
 
     def __init__(self,
         id:     str,
-        cls:    Type["Rank"],
-        tags:   List[str] = []
+        cls:    "RankT",
+        config: Type[RankConfig],
+        tags:   Optional[List[str]]
     ):
         """# Instantiate Rank Registration Entry.
 
         ## Args:
-            * id    (str):          Rank identifier.
-            * cls   (Type[Module]): Curriculum ranking class.
-            * tags  (List[str]):    Taxonomical keywords applicable to metric.
+            * id        (str):              Rank identifier.
+            * cls       (RankT):            Rank
+            * config    (Type[RankConfig]): Rank configuration & argument handler class.
+            * tags      (List[str] | None): Taxonomical descriptors/key words.
         """
         # Initialize entry.
-        super(RankEntry, self).__init__(id = id, tags = tags)
+        super(RankEntry, self).__init__(
+            id =        id,
+            config =    config,
+            tags =      tags
+        )
 
         # Define properties.
-        self._cls_: Type["Rank"] =   cls
+        self._cls_: "RankT" =   cls
 
     # PROPERTIES ===================================================================================
 
     @property
-    def cls(self) -> Type["Rank"]:
-        """# Curriculum Ranking Class"""
+    def cls(self) -> "RankT":
+        """# Rank Class"""
         return self._cls_

@@ -1,6 +1,6 @@
 """# gradus.configuration.dataset_config
 
-Dataset configuration & parsing handler implementation.
+Abstract dataset configuration & argument handling protocol.
 """
 
 __all__ = ["DatasetConfig"]
@@ -8,17 +8,16 @@ __all__ = ["DatasetConfig"]
 from argparse                       import ArgumentParser
 from typing                         import override
 
-from gradus.configuration.protocol  import Config
-from gradus.utilities               import get_system_core_count
+from gradus.configuration.__base__  import Config
 
 class DatasetConfig(Config):
     """# Dataset Configuration & Argument Handler"""
 
     def __init__(self,
         name:   str,
-        help:   str,
+        help:   str
     ):
-        """# Instantiate Dataset Configuration.
+        """# Instantiate Dataset Configuration & Argument Handler.
 
         ## Args:
             * name  (str):  Dataset identifier.
@@ -28,8 +27,8 @@ class DatasetConfig(Config):
         super(DatasetConfig, self).__init__(
             parser_id =         name,
             parser_help =       help,
-            subparser_title =   f"{name}-command",
-            subparser_help =    f"{name.upper()} dataset operations."
+            subparser_title =   f"policy-id",
+            subparser_help =    f"""Policy by which data will be presented during training."""
         )
 
     # HELPERS ======================================================================================
@@ -43,23 +42,24 @@ class DatasetConfig(Config):
         ## Args:
             * parser    (ArgumentParser):   Parser to whom arguments will be attributed.
         """
-        from argparse               import _ArgumentGroup
-        from gradus.registration    import METRIC_REGISTRY, RANK_REGISTRY, SCHEDULE_REGISTRY
+        from argparse               import _ArgumentGroup, _SubParsersAction
+
+        from gradus.registration    import POLICY_REGISTRY
 
         # GENERAL ----------------------------------------------------------------------------------
         general:    _ArgumentGroup =    parser.add_argument_group(
                                             title =         "General",
-                                            description =   """General dataset configuration 
-                                                            parameters."""
+                                            description =   """General dataset configuration & 
+                                                              parameters."""
                                         )
-        
+
         general.add_argument(
             "--root",
             dest =      "root",
             type =      str,
             default =   ".cache/data",
-            help =      """Path to directory from/to which datasets should be loaded/downloaded. 
-                        Defaults to ".cache/data/"."""
+            help =      """Path at/from which datasets will be downloaded/loaded. Defaults to 
+                        "./.cache/data/"."""
         )
 
         general.add_argument(
@@ -67,7 +67,8 @@ class DatasetConfig(Config):
             dest =      "batch_size",
             type =      int,
             default =   128,
-            help =      """Number of samples per batch to load. Defaults to 128."""
+            help =      """Number of samples that will be included in each batch during training. 
+                        Defaults to 128."""
         )
 
         general.add_argument(
@@ -75,65 +76,19 @@ class DatasetConfig(Config):
             dest =      "shuffle",
             action =    "store_true",
             default =   False,
-            help =      """Shuffle training set."""
+            help =      """Randomly shuffle samples on each epoch."""
         )
 
         general.add_argument(
             "--max-workers",
             dest =      "max_workers",
             type =      int,
-            default =   get_system_core_count(),
-            help =      """Maximum number of worker threads to use for data loading. Defaults to the 
-                        number of CPU cores available on the system."""
+            default =   0,
+            help =      """Number of CPU cores to utilize for dataset processing. Defaults to 0."""
         )
 
-        # CURRICULUM ===============================================================================
-        curriculum: _ArgumentGroup =    parser.add_argument_group(
-                                            title =         "Curriculum",
-                                            description =   """Curriculum design & configuration."""
-                                        )
-        
-        curriculum.add_argument(
-            "--metric",
-            dest =      "metric",
-            type =      str,
-            choices =   METRIC_REGISTRY.list_entries(),
-            default =   None,
-            help =      """Metric by which dataset samples will be ranked."""
-        )
+        # Create sub-parser.
+        subparser:  _SubParsersAction = self._create_subparser_(parser = parser)
 
-        curriculum.add_argument(
-            "--rank",
-            dest =      "rank",
-            type =      str,
-            choices =   RANK_REGISTRY.list_entries(),
-            default =   "ascending",
-            help =      """Order by which dataset samples will be sorted based on metric. Defaults 
-                        to "ascending"."""
-        )
-
-        curriculum.add_argument(
-            "--scope",
-            dest =      "scope",
-            type =      str,
-            choices =   ["holistic", "batch-wise"],
-            default =   "holistic",
-            help =      """Scope of curriculum ranking. Defaults to "holistic"."""
-        )
-
-        curriculum.add_argument(
-            "--schedule",
-            dest =      "schedule",
-            type =      str,
-            choices =   SCHEDULE_REGISTRY.list_entries(),
-            default =   None,
-            help =      """Curriculum pacing schedule. Defaults to None."""
-        )
-
-        curriculum.add_argument(
-            "--start-fraction",
-            dest =      "start_fraction",
-            type =      float,
-            default =   0.3,
-            help =      """Fraction of curriculum data exposed at epoch 1. Defaults to 0.3."""
-        )
+        # Register policies.
+        POLICY_REGISTRY.register_configurations(subparser = subparser)

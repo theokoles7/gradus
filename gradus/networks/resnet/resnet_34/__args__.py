@@ -1,6 +1,6 @@
 """# gradus.networks.resnet.resnet_34.args
 
-Argument definitions & parsing for 34-layer residual network.
+Argument definitions & parsing for 34-layer residual neural network.
 """
 
 __all__ = ["ResNet34Config"]

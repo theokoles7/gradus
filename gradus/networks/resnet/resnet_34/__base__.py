@@ -1,6 +1,6 @@
 """# gradus.networks.resnet.resnet_34.base
 
-ResNet-34 neural network implementation.
+34-layer residual neural network architecture.
 """
 
 __all__ = ["ResNet34"]
@@ -36,7 +36,7 @@ class ResNet34(ResNet):
         """
         # Initialize network.
         super(ResNet34, self).__init__(
-            id =                    "resnet-34",
+            network_id =            "resnet-34",
             block =                 ResNetBlock,
             layers =                [3, 4, 6, 3],
             input_shape =           input_shape,

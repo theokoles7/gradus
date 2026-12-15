@@ -1,55 +1,12 @@
 """# gradus.curricula
 
-Curriculum construction/components module.
+Curriculum protocol & implementation.
 """
 
 __all__ =   [
-                # Protocol
                 "Curriculum",
-
-                # METRICS ==========================================================================
-
-                # Protocol
-                "Metric",
-
-                # Complexity
-                "ColorVariance",
-                "CompressionRatio",
-                "EdgeDensity",
-                "SpatialFrequency",
-                "WaveletEnergy",
-                "WaveletEntropy",
-
-                # Model-informed
-                "TimeToConvergence",
-                "TimeToSaturation",
-
-                # RANKS ============================================================================
-
-                # Protocol
-                "Rank",
-
-                # Concrete
-                "Ascending",
-                "Descending", 
-                "DistanceFromMean",
-                "Lexicographic",
-                "NormalizedMean",
-                "PairwiseCorrelation",
-                "Weighted",
-
-                # SCHEDULES ========================================================================
-
-                # Protocol
-                "Schedule",
-
-                # Concrete
-                "AdaptiveSchedule",
-                "GradientSchedule",
-                "LinearSchedule",
+                "Scope",
             ]
 
-from gradus.curricula.protocol  import Curriculum
-from gradus.curricula.metrics   import *
-from gradus.curricula.ranks     import *
-from gradus.curricula.schedules import *
+from gradus.curricula.__base__  import Curriculum
+from gradus.curricula.scope     import Scope

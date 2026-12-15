@@ -1,6 +1,6 @@
 """# gradus.networks.resnet.resnet_101.base
 
-ResNet-101 neural network implementation.
+101-layer residual neural network architecture.
 """
 
 __all__ = ["ResNet101"]
@@ -36,7 +36,7 @@ class ResNet101(ResNet):
         """
         # Initialize network.
         super(ResNet101, self).__init__(
-            id =                    "resnet-101",
+            network_id =            "resnet-101",
             block =                 ResNetBottleneck,
             layers =                [3, 4, 23, 3],
             input_shape =           input_shape,

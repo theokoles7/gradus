@@ -1,13 +1,11 @@
 """# gradus.main
 
-Primary application process.
+Primary application process entry point.
 """
 
 __all__ = ["gradus_entry_point"]
 
-from argparse   import Namespace
-from logging    import Logger
-from typing     import Any
+from typing import Any
 
 def gradus_entry_point(*args, **kwargs) -> Any:
     """# Execute Gradus Command.
@@ -15,10 +13,12 @@ def gradus_entry_point(*args, **kwargs) -> Any:
     ## Returns:
         * Any:  Data returned from sub-process(es).
     """
-    # Package imports.
-    from gradus.__args__       import parse_gradus_arguments
-    from gradus.registration   import COMMAND_REGISTRY
-    from gradus.utilities      import configure_logger
+    from argparse               import Namespace
+    from logging                import Logger
+
+    from gradus.__args__        import parse_gradus_arguments
+    from gradus.registration    import COMMAND_REGISTRY
+    from gradus.utilities       import configure_logger
 
     # Parse arguments.
     arguments:  Namespace = parse_gradus_arguments(*args, **kwargs)
@@ -28,12 +28,12 @@ def gradus_entry_point(*args, **kwargs) -> Any:
                                 logging_level = arguments.logging_level,
                                 logging_path =  arguments.logging_path
                             )
-    
+
     # Debug arguments.
     logger.debug(f"Gradus arguments: {vars(arguments)}")
 
-    try:# Dispatch to command.
-        COMMAND_REGISTRY.dispatch(command_id = arguments.gradus_command, **vars(arguments))
+    try:# Dispatch command.
+        COMMAND_REGISTRY.dispatch(entry_id = arguments.gradus_command, **vars(arguments))
 
     # Catch wildcard errors.
     except Exception as e:  logger.critical(f"Unexpected error: {e}", exc_info = True)

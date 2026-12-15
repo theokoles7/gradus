@@ -1,4 +1,4 @@
-"""# gradus.datasets.imagenet.__base__
+"""# gradus.datasets.imagenet.base
 
 ImageNet (ILSVRC 2012) dataset implementation.
 """
@@ -6,24 +6,23 @@ ImageNet (ILSVRC 2012) dataset implementation.
 __all__ = ["ImageNet"]
 
 from functools                          import cached_property
-from typing                             import List, Optional, override, Union
+from typing                             import List, override
 
 from torchvision.datasets               import ImageNet as tv_ImageNet
-from torchvision.transforms             import Compose, Normalize, RandomCrop, RandomHorizontalFlip, \
-                                               Resize, ToTensor
+from torchvision.transforms             import Compose, Normalize, RandomCrop,  \
+                                               RandomHorizontalFlip, Resize, ToTensor
 
 from gradus.datasets.imagenet.__args__  import ImageNetConfig
-from gradus.datasets.protocol           import Dataset
+from gradus.datasets.__base__           import Dataset
 from gradus.registration                import register_dataset
-from gradus.utilities                   import get_system_core_count
 
 @register_dataset(
     id =        "imagenet",
     config =    ImageNetConfig,
-    tags =      ["rgb", "large-scale"]
+    tags =      ["rgb"]
 )
 class ImageNet(Dataset):
-    """# ImageNet Dataset (ILSVRC 2012)
+    """# ImageNet Dataset
 
     1.28M training images and 50k validation images across 1,000 classes.
 
@@ -40,94 +39,72 @@ class ImageNet(Dataset):
     """
 
     def __init__(self,
-        epochs:             int,
-        root:               str =                               ".cache/data",
-        batch_size:         int =                               128,
-        shuffle:            bool =                              False,
-        max_workers:        int =                               get_system_core_count(),
-        metric:             Optional[Union[str, List[str]]] =   None,
-        rank:               str =                               "ascending",
-        scope:              str =                               "holistic",
-        schedule:           Optional[str] =                     None,
-        start_fraction:     float =                             0.3,
-        normalize_classes:  bool =                              False,
-        seed:               int =                               1,
+        epochs:         int,
+        root:           str =   ".cache/data",
+        batch_size:     int =   128,
+        shuffle:        bool =  False,
+        max_workers:    int =   0,
+        seed:           int =   1,
         **kwargs
     ):
         """# Instantiate ImageNet Dataset.
 
         ## Args:
-            * root              (str):                      Path to directory from/to which datasets 
-                                                            should be loaded/downloaded. Defaults to 
-                                                            "./.cache/data/".
-            * batch_size        (int):                      Number of samples to load into batches. 
-                                                            Defaults to 64.
-            * shuffle           (bool):                     Shuffle training set.
-            * max_workers       (int):                      Maximum number of workers allocated to 
-                                                            data preprocessing. Defaults to max 
-                                                            system core count.
-            * metric            (str | List[str] | None):   Metric by which samples will be ranked 
-                                                            (constitutes curriculum).
-            * rank              (str):                      Order by which dataset samples will be 
-                                                            sorted, based on rank. Defaults to 
-                                                            "ascending".
-            * scope             (str):                      Scope of sorting (i.e., "holistic", 
-                                                            "batch-wise"). Defaults to "holistic".
-            * normalize_classes (bool):                     Distribute classes across batches as 
-                                                            equally as possible.
-            * seed              (int):                      Random number generation seed.
+            * epochs        (int):  Number of epochs for which training will be conducted. Defaults 
+                                    to 128.
+            * root          (str):  Path at/from which datasets will be downloaded/retrieved.
+            * batch_size    (int):  Number of samples to include in each training batch.
+            * shuffle       (bool): Shuffle training samples on each epoch. Defaults to False.
+            * max_workers   (int):  Maximum number of workers allocated to data preprocessing. 
+                                    Defaults to max system core count.
+            * seed          (int):  Random number generation seed. Defaults to 1.
         """
         # Initialize dataset.
         super(ImageNet, self).__init__(
-            id = "imagenet",
-            train_data =        tv_ImageNet(
-                                    root =      root,
-                                    split =     "train",
-                                    transform = Compose([
-                                                    # Resize to 256x256.
-                                                    Resize(size = 256),
+            dataset_id =    "imagenet",
+            train_data =    tv_ImageNet(
+                                root =      root,
+                                split =     "train",
+                                transform = Compose([
+                                                # Resize to 256x256.
+                                                Resize(size = 256),
 
-                                                    # Randomly crop with padding.
-                                                    RandomCrop(size = 224, padding = 4),
+                                                # Randomly crop with padding.
+                                                RandomCrop(size = 224, padding = 4),
 
-                                                    # Randomly flip horizontally.
-                                                    RandomHorizontalFlip(),
+                                                # Randomly flip horizontally.
+                                                RandomHorizontalFlip(),
 
-                                                    # Convert images to tensors.
-                                                    ToTensor(),
+                                                # Convert images to tensors.
+                                                ToTensor(),
 
-                                                    # Normalize pixel values.
-                                                    Normalize(
-                                                        mean =  (0.485, 0.456, 0.406),
-                                                        std =   (0.229, 0.224, 0.225)
-                                                    )
-                                                ])
-                                ),
-            test_data =         tv_ImageNet(
-                                    root =      root,
-                                    split =     "val",
-                                    transform = Compose([
-                                                    # Convert images to tensors.
-                                                    ToTensor(),
+                                                # Normalize pixel values.
+                                                Normalize(
+                                                    mean =  (0.485, 0.456, 0.406),
+                                                    std =   (0.229, 0.224, 0.225)
+                                                )
+                                            ])
+                            ),
+            test_data =     tv_ImageNet(
+                                root =      root,
+                                split =     "val",
+                                transform = Compose([
+                                                # Convert images to tensors.
+                                                ToTensor(),
 
-                                                    # Normalize pixel values.
-                                                    Normalize(
-                                                        mean =  (0.485, 0.456, 0.406),
-                                                        std =   (0.229, 0.224, 0.225)
-                                                    )
-                                                ])
-                                ),
-            batch_size =        batch_size,
-            shuffle =           shuffle,
-            max_workers =       max_workers,
-            metric =            metric,
-            rank =              rank,
-            scope =             scope,
-            schedule =          schedule,
-            epochs =            epochs,
-            start_fraction =    start_fraction,
-            normalize_classes = normalize_classes,
-            seed =              seed
+                                                # Normalize pixel values.
+                                                Normalize(
+                                                    mean =  (0.485, 0.456, 0.406),
+                                                    std =   (0.229, 0.224, 0.225)
+                                                )
+                                            ])
+                            ),
+            batch_size =    batch_size,
+            shuffle =       shuffle,
+            max_workers =   max_workers,
+            epochs =        epochs,
+            seed =          seed,
+            **kwargs
         )
 
     # PROPERTIES ===================================================================================

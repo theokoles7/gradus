@@ -1,8 +1,0 @@
-"""# gradus.curricula.metrics.model_informed.saturation_time
-
-Time-to-Saturation model-informed metric module.
-"""
-
-__all__ = ["TimeToSaturation"]
-
-from gradus.curricula.metrics.model_informed.saturation_time.__base__   import *

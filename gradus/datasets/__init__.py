@@ -1,21 +1,24 @@
 """# gradus.datasets
 
-Image classification dataset wrappers/implementations.
+Dataset protocols & implementations module.
 """
 
 __all__ =   [
-                # Concrete Datasets
-                "CIFAR_10",
-                "CIFAR_100",
-                "ImageNet",
-                "MNIST",
+    # Protocol/Typing
+    "Dataset",
+    "DatasetT",
 
-                # Protocol
-                "Dataset",
-            ]
+    # Concrete
+    "CIFAR_10",
+    "CIFAR_100",
+    "ImageNet",
+    "ImageNet1K",
+]
 
-from gradus.datasets.cifar_10   import CIFAR_10
-from gradus.datasets.cifar_100  import CIFAR_100
-from gradus.datasets.mnist      import MNIST
-from gradus.datasets.imagenet   import ImageNet
-from gradus.datasets.protocol   import Dataset
+from gradus.datasets.__base__       import Dataset
+from gradus.datasets.__type__       import DatasetT
+
+from gradus.datasets.cifar_10       import *
+from gradus.datasets.cifar_100      import *
+from gradus.datasets.imagenet       import *
+from gradus.datasets.imagenet_1k    import *

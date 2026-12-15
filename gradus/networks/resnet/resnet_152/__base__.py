@@ -1,6 +1,6 @@
 """# gradus.networks.resnet.resnet_152.base
 
-ResNet-152 neural network implementation.
+152-layer residual neural network architecture.
 """
 
 __all__ = ["ResNet152"]
@@ -36,7 +36,7 @@ class ResNet152(ResNet):
         """
         # Initialize network.
         super(ResNet152, self).__init__(
-            id =                    "resnet-152",
+            network_id =            "resnet-152",
             block =                 ResNetBottleneck,
             layers =                [3, 8, 36, 3],
             input_shape =           input_shape,

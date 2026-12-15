@@ -1,6 +1,6 @@
 """# gradus.networks.resnet.base
 
-ResNet (Residual Neural Network) protocol.
+Abstract Residual Neural Network protocol.
 """
 
 __all__ = ["ResNet"]
@@ -12,15 +12,15 @@ from torch.nn                       import AdaptiveAvgPool2d, BatchNorm2d, Conv2
                                            MaxPool2d, Module, ReLU, Sequential
 from torch.nn.init                  import constant_, kaiming_normal_
 
-from gradus.networks.protocol       import Network
-from gradus.networks.resnet.blocks  import BlockType, ResNetBlock, ResNetBottleneck
+from gradus.networks.__base__       import Network
+from gradus.networks.resnet.blocks  import *
 
 class ResNet(Network):
     """# Residual Neural Network"""
 
     def __init__(self,
-        id:                 str,
-        block:              BlockType,
+        network_id:         str,
+        block:              BlockT,
         layers:             List[int],
         input_shape:        Tuple[int, ...],
         num_classes:        int,
@@ -29,17 +29,17 @@ class ResNet(Network):
         """# Instantiate Residual Neural Network.
 
         ## Args:
-            * id                    (str):          Network identifier.
-            * block                 (BlockType):    Type of block to use within network's residual 
-                                                    layers.
-            * layers                (List[int]):    Number of residual layers.
-            * input_shape           (Tuple[int]):   Shape of input samples.
-            * num_classes           (int):          Number of classes (output logits).
-            * zero_init_residual    (bool):         Initialize residual blocks with zero weights. 
-                                                    Defaults to False.
+            * network_id            (str):              Network identifier.
+            * block                 (BlockT):           Type of block to use within network's 
+                                                        residual layers.
+            * layers                (List[int]):        Number of residual layers.
+            * input_shape           (Tuple[int, ...]):  Shape of input samples.
+            * num_classes           (int):              Number of classes (output logits).
+            * zero_init_residual    (booll):            Initialize residual blocks with zero 
+                                                        weights. Defaults to False.
         """
         # Initialize module.
-        super(ResNet, self).__init__(network_id = id)
+        super(ResNet, self).__init__(network_id = network_id)
 
         # Define properties.
         self._in_planes_:       int =               64
@@ -175,7 +175,7 @@ class ResNet(Network):
                 constant_(tensor = m.bias,   val = 0)
 
     def _make_layer_(self,
-        block:  BlockType,
+        block:  BlockT,
         planes: int,
         blocks: int,
         stride: int =   1
