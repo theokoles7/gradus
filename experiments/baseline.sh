@@ -7,33 +7,36 @@
 
 set -uo pipefail
 
-# NETWORKS=(resnet-18 resnet-34 resnet-50 resnet-101 resnet-152 vgg-11 vgg-13 vgg-16 vgg-19)
-NETWORKS=(vgg-11 vgg-13 vgg-16 vgg-19)
+NETWORKS=(resnet-18 resnet-34 resnet-50 resnet-101 resnet-152 vgg-11 vgg-13 vgg-16 vgg-19)
 # DATASETS=(cifar-10 cifar-100 imagenet-1k)
 DATASETS=(cifar-10 cifar-100)
+POLICIES=(static shuffle)
 EPOCHS=100
+SEEDS=(1 2 3)
 
 FAILED=()
 
 for network in "${NETWORKS[@]}"; do
     for dataset in "${DATASETS[@]}"; do
-        for shuffle in "" "--shuffle"; do
+        for policy in "${POLICIES[@]}"; do
+            for seed in "${SEEDS[@]}"; do
 
-            # Only ImageNet-1k's real JPEG decode/resize cost justifies worker overhead - CIFAR
-            # is small/fast enough that spawning workers each epoch costs more than it saves.
-            max_workers=0
-            [ "${dataset}" = "imagenet-1k" ] && max_workers=12
+                # Only ImageNet-1k's real JPEG decode/resize cost justifies worker overhead - CIFAR
+                # is small/fast enough that spawning workers each epoch costs more than it saves.
+                max_workers=0
+                [ "${dataset}" = "imagenet-1k" ] && max_workers=12
 
-            label="${network} / ${dataset} / $( [ -n "${shuffle}" ] && echo shuffled || echo default )"
-            echo "=== Running: ${label} ==="
+                label="${network} / ${dataset} / ${policy} / seed=${seed}"
+                echo "=== Running: ${label} ==="
 
-            gradus train --epochs "${EPOCHS}" "${network}" "${dataset}" --max-workers "${max_workers}" ${shuffle}
+                gradus train --epochs "${EPOCHS}" --seed "${seed}" "${network}" "${dataset}" --max-workers "${max_workers}" "${policy}"
 
-            if [ $? -ne 0 ]; then
-                echo "!!! FAILED: ${label}"
-                FAILED+=("${label}")
-            fi
+                if [ $? -ne 0 ]; then
+                    echo "!!! FAILED: ${label}"
+                    FAILED+=("${label}")
+                fi
 
+            done
         done
     done
 done

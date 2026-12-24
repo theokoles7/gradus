@@ -14,5 +14,9 @@ __pycache__
 logs/
 *.log
 
+# Outputs
+results/
+!results/leaderboard.csv
+
 # Scratch
 *scratch*

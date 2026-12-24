@@ -13,7 +13,7 @@ from typing             import Any, Dict, List, Optional, Tuple
 from torch.utils.data   import DataLoader, Dataset as t_Dataset
 
 from gradus.accounting  import Budget, Progress
-from gradus.curricula   import Curriculum, Scope
+from gradus.policies    import Policy
 from gradus.telemetry   import Observation
 from gradus.utilities   import get_logger
 
@@ -26,13 +26,10 @@ class Dataset(ABC):
         test_data:      t_Dataset,
         epochs:         int,
         batch_size:     int =           128,
-        shuffle:        bool =          False,
         max_workers:    int =           0,
-        metric_id:      Optional[str] = None,
-        rank_id:        str =           "ascending",
-        scope:          Scope =         Scope.SAMPLE_WISE,
-        policy_id:      Optional[str] = None,
         seed:           int =           1,
+        policy_id:      str =           "static",
+        metric_id:      Optional[str] = None,
         **kwargs
     ):
         """# Instantiate Dataset.
@@ -44,55 +41,31 @@ class Dataset(ABC):
             * epochs        (int):          Number of epochs for which training will be conducted.
                                             Defaults to 128.
             * batch_size    (int):          Number of samples to include in each training batch.
-            * shuffle       (bool):         Shuffle training samples on each epoch. Ignored if
-                                            metric_id is specified. Defaults to False.
             * max_workers   (int):          Maximum number of workers allocated to data
                                             preprocessing. Defaults to max system core count.
-            * metric_id     (str | None):   Metric by which samples will be ranked, enabling
-                                            curriculum learning. Defaults to None (no curriculum).
-            * rank_id       (str):          Ranking scheme applied to metric scores. Only used if
-                                            metric_id is specified. Defaults to "ascending".
-            * scope         (Scope):        Scope over which curriculum ranking is applied. Only
-                                            used if metric_id is specified. Defaults to
-                                            Scope.SAMPLE_WISE.
-            * policy_id     (str | None):   Data policy governing curriculum progression. Only
-                                            used if metric_id is specified. Defaults to None.
             * seed          (int):          Random number generation seed. Defaults to 1.
-
-        ## Raises:
-            * ValueError:   If shuffle is True while metric_id is also specified, or if policy_id
-                            is specified without metric_id.
+            * policy_id     (str):          Policy governing how training data is exposed. Defaults
+                                            to "static".
+            * metric_id     (str | None):   Metric by which samples will be ranked, enabling
+                                            curriculum learning. Only used by policies that support
+                                            it. Defaults to None (no curriculum).
+            * **kwargs:                     Remaining policy-specific keyword arguments, forwarded
+                                            to whichever policy is active.
         """
-        # If shuffle & curriculum both requested, their orderings conflict.
-        if shuffle and metric_id is not None:
-            raise ValueError(
-                "`shuffle` cannot be used alongside `metric_id` - curriculum ordering already "
-                "supersedes it"
-            )
-
-        # If a policy is given with no metric, there is no curriculum for it to govern.
-        if policy_id is not None and metric_id is None:
-            raise ValueError(
-                "`policy_id` requires `metric_id` to be specified - there is no curriculum to "
-                "govern"
-            )
-
         # Define properties.
-        self._id_:          str =           str(dataset_id)
-        self._train_data_:  t_Dataset =     train_data
-        self._test_data_:   t_Dataset =     test_data
-        self._batch_size_:  int =           int(batch_size)
-        self._epochs_:      int =           int(epochs)
-        self._max_workers_: int =           int(max_workers)
-        self._seed_:        int =           int(seed)
-        self._shuffle_:     bool =          bool(shuffle)
-        self._metric_id_:   Optional[str] = metric_id
-        self._rank_id_:     Optional[str] = rank_id
-        self._scope_:       Scope =         Scope(scope)
-        self._policy_id_:   Optional[str] = policy_id
+        self._id_:            str =           str(dataset_id)
+        self._train_data_:    t_Dataset =     train_data
+        self._test_data_:     t_Dataset =     test_data
+        self._batch_size_:    int =           int(batch_size)
+        self._epochs_:        int =           int(epochs)
+        self._max_workers_:   int =           int(max_workers)
+        self._seed_:          int =           int(seed)
+        self._policy_id_:     str =           str(policy_id)
+        self._metric_id_:     Optional[str] = metric_id
+        self._policy_kwargs_: Dict[str, Any] = kwargs
 
         # Initialize logger.
-        self.__logger__:    Logger =    get_logger(f"{self._id_}-dataset")
+        self.__logger__:      Logger =        get_logger(f"{self._id_}-dataset")
 
         # Debug initialization.
         self.__logger__.debug(f"Initialized {self}")
@@ -115,24 +88,6 @@ class Dataset(ABC):
         return self._train_data_.classes
 
     @cached_property
-    def curriculum(self) -> Optional["Curriculum"]:
-        """# Dataset Curriculum"""
-        # If rank or metric are undefined, no curriculum can be constructed.
-        if self._metric_id_ is None or self._rank_id_ is None: return None
-
-        # Otherwise, build curriculum.
-        return  Curriculum(
-                    dataset_id =    self._id_,
-                    train_data =    self._train_data_,
-                    metric_id =     self._metric_id_,
-                    rank_id =       self._rank_id_,
-                    scope =         self._scope_,
-                    policy_id =     self._policy_id_,
-                    batch_size =    self._batch_size_,
-                    seed =          self._seed_,
-                )
-
-    @cached_property
     def height(self) -> int:
         """# Input Height"""
         return self.input_shape[1]
@@ -152,22 +107,25 @@ class Dataset(ABC):
         """# Number of Classification Classes"""
         return len(self.classes)
 
+    @cached_property
+    def policy(self) -> Policy:
+        """# Dataset Training Policy"""
+        from gradus.registration import POLICY_REGISTRY
+
+        return  POLICY_REGISTRY.load_policy(
+                    policy_id =     self._policy_id_,
+                    dataset_id =    self._id_,
+                    train_data =    self._train_data_,
+                    batch_size =    self._batch_size_,
+                    seed =          self._seed_,
+                    metric_id =     self._metric_id_,
+                    **self._policy_kwargs_
+                )
+
     @property
     def serial(self) -> Dict[str, Any]:
         """# Dataset Serialization"""
-        return  {
-                    "id":           self._id_,
-                    "shuffled":     self._shuffle_,
-                    "metric_id":    self._metric_id_,
-                    "rank_id":      self._rank_id_,
-                    "scope":        self._scope_,
-                    "policy_id":    self._policy_id_,
-                }
-
-    @property
-    def shuffled(self) -> bool:
-        """# Shuffled Every Epoch"""
-        return self._shuffle_
+        return {"id": self._id_, "policy": self.policy.serial}
 
     @cached_property
     def size(self) -> int:
@@ -199,21 +157,24 @@ class Dataset(ABC):
     @cached_property
     def train_loader(self) -> DataLoader:
         """# Train Split Data Loader"""
-        # If no curriculum is defined...
-        if self.curriculum is None:
-
-            # Use standard data loader.
+        # Trivial policies reuse the plain, DataLoader-native shuffling path - no reason to
+        # reimplement per-epoch reshuffling ourselves when RandomSampler already does it correctly.
+        if self._is_trivial_policy_():
             return  DataLoader(
                         dataset =       self._train_data_,
                         batch_size =    self._batch_size_,
                         num_workers =   self._max_workers_,
-                        shuffle =       self._shuffle_,
+                        shuffle =       self._policy_id_ == "shuffle",
                         pin_memory =    True,
                         drop_last =     False
                     )
 
-        # Otherwise, allow curriculum to govern batch order.
-        return self.curriculum.train_loader
+        # Otherwise, let the active policy govern batch order.
+        return  DataLoader(
+                    dataset =       self._train_data_,
+                    batch_sampler = self.policy,
+                    pin_memory =    True
+                )
 
     @cached_property
     def width(self) -> int:
@@ -227,19 +188,33 @@ class Dataset(ABC):
         budget:         Budget,
         observations:   List[Observation]
     ) -> None:
-        """# Advance Curriculum Policy.
+        """# Advance Active Policy.
 
         ## Args:
             * progress      (Progress):             Current training progress snapshot.
             * budget        (Budget):               Budget against which progress is interpreted.
             * observations  (List[Observation]):    Signal values observed since the last step.
         """
-        # If no curriculum is defined, there is nothing to advance.
-        if self.curriculum is None: return
+        # Trivial policies never need stepping.
+        if self._is_trivial_policy_(): return
 
-        # Otherwise, update curriculum based on progress.
-        self.curriculum.step(progress = progress, budget = budget, observations = observations)
-    
+        # Advance policy, then apply its updated batch ordering.
+        order: List[int] = self.policy.step(progress = progress, budget = budget, observations = observations)
+        self.policy.set_order(order)
+
+    # HELPERS ======================================================================================
+
+    def _is_trivial_policy_(self) -> bool:
+        """# Active Policy is Trivial?
+
+        Trivial policies (shuffling, or static with no curriculum) require no dynamic batch
+        ordering, and are served directly by the plain DataLoader instead.
+
+        ## Returns:
+            * bool: True, if the active policy requires no dynamic batch ordering.
+        """
+        return self._policy_id_ == "shuffle" or (self._policy_id_ == "static" and self._metric_id_ is None)
+
     # DUNDERS ======================================================================================
 
     def __repr__(self) -> str:

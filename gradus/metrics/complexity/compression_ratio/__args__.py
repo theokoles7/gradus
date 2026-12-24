@@ -37,6 +37,9 @@ class CompressionRatioConfig(MetricConfig):
             type =      int,
             default =   95,
             metavar =   "[1-100]",
-            help =      """JPEG compression quality (1-100). Higher values yield less compression. 
+            help =      """JPEG compression quality (1-100). Higher values yield less compression.
                         Defaults to 95."""
         )
+
+        # Define generic metric arguments.
+        super(CompressionRatioConfig, self)._define_arguments_(parser = parser)

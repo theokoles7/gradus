@@ -5,7 +5,7 @@ Linear scalar schedule implementation.
 
 __all__ = ["Linear"]
 
-from typing                             import override
+from typing                             import Any, Dict, override
 
 from gradus.registration                import register_schedule
 from gradus.schedules.__base__          import Schedule
@@ -21,7 +21,8 @@ class Linear(Schedule):
 
     def __init__(self,
         start:  float,
-        stop:    float
+        stop:    float,
+        **kwargs
     ):
         """# Instantiate Linear Schedule.
 
@@ -35,6 +36,13 @@ class Linear(Schedule):
         # Define properties.
         self._start_:   float = float(start)
         self._stop_:    float = float(stop)
+
+    # PROPERTIES ===================================================================================
+
+    @property
+    def serial(self) -> Dict[str, Any]:
+        """# Linear Schedule Serialization"""
+        return {"id": self._id_, "start": self._start_, "stop": self._stop_}
 
     # HELPERS ======================================================================================
 

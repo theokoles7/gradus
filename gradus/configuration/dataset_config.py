@@ -72,14 +72,6 @@ class DatasetConfig(Config):
         )
 
         general.add_argument(
-            "--shuffle",
-            dest =      "shuffle",
-            action =    "store_true",
-            default =   False,
-            help =      """Randomly shuffle samples on each epoch."""
-        )
-
-        general.add_argument(
             "--max-workers",
             dest =      "max_workers",
             type =      int,

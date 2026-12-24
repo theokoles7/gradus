@@ -8,7 +8,7 @@ __all__ = ["build_leaderboard"]
 from csv        import DictWriter
 from json       import load
 from pathlib    import Path
-from typing     import Any, Dict, List, Union
+from typing     import Any, Dict, List, Set, Union
 
 def build_leaderboard(
     results_path:   Union[str, Path] =  "results"
@@ -37,9 +37,9 @@ def build_leaderboard(
         # Flatten config + summary into one comparison row.
         rows.append({
             "network":  record["config"]["network"]["id"],
-            **{f"network_{k}": v for k, v in record["config"]["network"].items() if k != "id"},
+            **_flatten_(prefix = "network", value = record["config"]["network"], skip = {"id"}),
             "dataset":  record["config"]["dataset"]["id"],
-            **{f"dataset_{k}": v for k, v in record["config"]["dataset"].items() if k != "id"},
+            **_flatten_(prefix = "dataset", value = record["config"]["dataset"], skip = {"id"}),
             "seed":     record["config"]["seed"],
             "epochs":   record["config"]["epochs"],
             "hash":     record_file.stem,
@@ -75,3 +75,38 @@ def build_leaderboard(
 
     # Provide leaderboard path.
     return leaderboard_path
+
+# HELPERS ==========================================================================================
+
+def _flatten_(
+    prefix: str,
+    value:  Any,
+    skip:   Set[str] = set()
+) -> Dict[str, Any]:
+    """# Flatten a Nested Configuration Value into Dotted Columns.
+
+    Recurses through arbitrarily-nested configuration dicts (e.g. a policy wrapping a schedule),
+    producing one flat `prefix_key` column per leaf value.
+
+    ## Args:
+        * prefix    (str):          Column name prefix accumulated so far.
+        * value     (Any):          Value being flattened. Recurses if this is a dict.
+        * skip      (Set[str]):     Keys to omit at this level (e.g. "id", already its own column).
+
+    ## Returns:
+        * Dict[str, Any]:   Flattened `{column: value}` pairs.
+    """
+    # If value is not a dict, it's a leaf - expose it under its accumulated column name.
+    if not isinstance(value, dict): return {prefix: value}
+
+    # Otherwise, recurse into each key, accumulating the column name as we go.
+    flattened:  Dict[str, Any] = {}
+
+    for key, nested_value in value.items():
+
+        # Skip keys explicitly excluded at this level.
+        if key in skip: continue
+
+        flattened.update(_flatten_(prefix = f"{prefix}_{key}", value = nested_value))
+
+    return flattened

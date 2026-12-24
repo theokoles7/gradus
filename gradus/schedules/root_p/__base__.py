@@ -5,7 +5,7 @@ Root-p competence pacing schedule implementation.
 
 __all__ = ["RootP"]
 
-from typing                             import override
+from typing                             import Any, Dict, override
 
 from gradus.registration                import register_schedule
 from gradus.schedules.__base__          import Schedule
@@ -21,15 +21,16 @@ class RootP(Schedule):
 
     def __init__(self,
         c0: float = 0.01,
-        p:  float = 2.0
+        p:  float = 2.0,
+        **kwargs
     ):
         """# Instantiate Root-P Competence Pacing Schedule.
 
         ## Args:
-            * c0    (float, optional):  Initial competence (fraction of data to begin training 
+            * c0    (float, optional):  Initial competence (fraction of data to begin training
                                         with). Defaults to 0.01.
-            * p     (float, optional):  Root exponent controlling growth curve shape. p = 2 
-                                        (square-root) is the value used in the original papers. 
+            * p     (float, optional):  Root exponent controlling growth curve shape. p = 2
+                                        (square-root) is the value used in the original papers.
                                         Defaults to 2.0.
         """
         # Initialize schedule.
@@ -38,6 +39,13 @@ class RootP(Schedule):
         # Define properties.
         self._c0_:  float = float(c0)
         self._p_:   float = float(p)
+
+    # PROPERTIES ===================================================================================
+
+    @property
+    def serial(self) -> Dict[str, Any]:
+        """# Root-P Schedule Serialization"""
+        return {"id": self._id_, "c0": self._c0_, "p": self._p_}
 
     # HELPERS ======================================================================================
 

@@ -31,6 +31,7 @@ class WaveletEntropyConfig(MetricConfig):
         ## Args:
             * parser    (ArgumentParser):   Parser to whom arguments will be attributed.
         """
+        # Define --wavelet argument.
         parser.add_argument(
             "--wavelet", "-W",
             dest =      "wavelet",
@@ -39,6 +40,7 @@ class WaveletEntropyConfig(MetricConfig):
             help =      """Wavelet family to use for decomposition. Defaults to "db2"."""
         )
 
+        # Define --level argument.
         parser.add_argument(
             "--level", "-L",
             dest =      "level",
@@ -46,3 +48,6 @@ class WaveletEntropyConfig(MetricConfig):
             default =   None,
             help =      """Decomposition level. Defaults to maximum possible."""
         )
+
+        # Define generic metric arguments.
+        super(WaveletEntropyConfig, self)._define_arguments_(parser = parser)

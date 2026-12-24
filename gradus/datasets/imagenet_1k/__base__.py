@@ -38,7 +38,6 @@ class ImageNet1K(Dataset):
         epochs:             int,
         root:               str =   ".cache/data",
         batch_size:         int =   128,
-        shuffle:            bool =  False,
         max_workers:        int =   0,
         seed:               int =   1,
         validation_size:    float = 0.1,
@@ -48,15 +47,13 @@ class ImageNet1K(Dataset):
 
         ## Args:
             * epochs            (int):      Number of epochs for which training will be conducted.
-            * root              (str):      Path at/from which datasets will be 
+            * root              (str):      Path at/from which datasets will be
                                             downloaded/retrieved.
             * batch_size        (int):      Number of samples to include in each training batch.
-            * shuffle           (bool):     Shuffle training samples on each epoch. Defaults to 
-                                            False.
-            * max_workers       (int):      Maximum number of workers allocated to data 
+            * max_workers       (int):      Maximum number of workers allocated to data
                                             preprocessing. Defaults to max system core count.
             * seed              (int):      Random number generation seed. Defaults to 1.
-            * validation_size   (float):    Fraction of labeled training data held out, stratified 
+            * validation_size   (float):    Fraction of labeled training data held out, stratified
                                             by class, for validation. Defaults to 0.1.
         """
         # If validation size is invalid...
@@ -129,7 +126,6 @@ class ImageNet1K(Dataset):
                                             ])
                             ),
             batch_size =    batch_size,
-            shuffle =       shuffle,
             max_workers =   max_workers,
             epochs =        epochs,
             seed =          seed,

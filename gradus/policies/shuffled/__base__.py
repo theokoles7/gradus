@@ -1,6 +1,6 @@
 """# gradus.policies.shuffled.base
 
-Shuffled, static, vanilla training set.
+Shuffled, full-dataset training policy implementation.
 """
 
 __all__ = ["Shuffled"]
@@ -8,6 +8,7 @@ __all__ = ["Shuffled"]
 from typing                             import Generator, List, override
 
 from numpy.random                       import default_rng
+from torch.utils.data                   import Dataset as t_Dataset
 
 from gradus.accounting                  import Budget, Progress
 from gradus.policies.__base__           import Policy
@@ -21,21 +22,31 @@ from gradus.telemetry                   import Observation
     tags =      ["random"]
 )
 class Shuffled(Policy):
-    """# Shuffled Training Policy"""
+    """# Shuffled Policy
+
+    Exposes the full dataset every epoch, freshly reshuffled. Never offers a curriculum ranking -
+    reshuffling every epoch is incompatible with a fixed order.
+    """
 
     def __init__(self,
-        total_batches:  int,
-        seed:           int =   1
+        train_data:     t_Dataset,
+        batch_size:     int,
+        seed:           int =   1,
+        **kwargs
     ):
-        """# Instantiate Shuffled Training Policy.
+        """# Instantiate Shuffled Policy.
 
         ## Args:
-            * total_batches (int):  Total number of batches this policy orders/selects over time.
+            * train_data    (t_Dataset):    Dataset split whose samples this policy orders.
+            * batch_size    (int):          Number of samples per batch.
+            * seed          (int):          Random number generation seed. Defaults to 1.
         """
+        from math import ceil
+
         # Initialize policy.
         super(Shuffled, self).__init__(
             policy_id =     "shuffle",
-            total_batches = total_batches
+            total_batches = ceil(len(train_data) / batch_size)
         )
 
         # Define RNG.
@@ -57,7 +68,7 @@ class Shuffled(Policy):
             * observations  (List[Observation]):    Signal values observed since last step.
 
         ## Returns:
-            * List[int]:    Ordered list of batch indices to expose.
+            * List[int]:    Freshly shuffled list of batch indices to expose.
         """
         # Initialize array of indices.
         order:  List[int] = list(range(self._total_batches_))

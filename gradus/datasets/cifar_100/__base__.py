@@ -31,7 +31,6 @@ class CIFAR_100(Dataset):
         epochs:         int,
         root:           str =   ".cache/data",
         batch_size:     int =   128,
-        shuffle:        bool =  False,
         max_workers:    int =   0,
         seed:           int =   1,
         **kwargs
@@ -39,12 +38,11 @@ class CIFAR_100(Dataset):
         """# Instantiate CIFAR-100 Dataset.
 
         ## Args:
-            * epochs        (int):  Number of epochs for which training will be conducted. Defaults 
+            * epochs        (int):  Number of epochs for which training will be conducted. Defaults
                                     to 128.
             * root          (str):  Path at/from which datasets will be downloaded/retrieved.
             * batch_size    (int):  Number of samples to include in each training batch.
-            * shuffle       (bool): Shuffle training samples on each epoch. Defaults to False.
-            * max_workers   (int):  Maximum number of workers allocated to data preprocessing. 
+            * max_workers   (int):  Maximum number of workers allocated to data preprocessing.
                                     Defaults to max system core count.
             * seed          (int):  Random number generation seed. Defaults to 1.
         """
@@ -88,7 +86,6 @@ class CIFAR_100(Dataset):
                                 download =  True
                             ),
             batch_size =    batch_size,
-            shuffle =       shuffle,
             max_workers =   max_workers,
             epochs =        epochs,
             seed =          seed,

@@ -5,22 +5,18 @@ Curriculum implementation.
 
 __all__ = ["Curriculum"]
 
-from functools              import cached_property
-from pathlib                import Path
-from typing                 import List, Optional
+from functools               import cached_property
+from pathlib                 import Path
+from typing                  import Any, Dict, List
 
-from torch.utils.data       import BatchSampler, DataLoader, Dataset as t_Dataset, SequentialSampler
+from torch.utils.data        import BatchSampler, DataLoader, Dataset as t_Dataset, SequentialSampler
 
-from gradus.accounting      import Budget, Progress
-from gradus.artifacts       import DatasetMetrics
-from gradus.curricula.scope import Scope
-from gradus.policies        import Policy
-from gradus.registration    import POLICY_REGISTRY
-from gradus.telemetry       import Observation
+from gradus.artifacts        import DatasetMetrics
+from gradus.curricula.scope  import Scope
 
 class Curriculum(BatchSampler):
     """# Curriculum
-    
+
     DataLoader-facing integration that orders a dataset's samples/batches by a metric-driven rank.
     """
 
@@ -29,10 +25,9 @@ class Curriculum(BatchSampler):
         train_data:     t_Dataset,
         metric_id:      str,
         rank_id:        str,
-        scope:          Scope =             Scope.SAMPLE_WISE,
-        policy_id:      Optional[str] =     None,
-        batch_size:     int =               128,
-        seed:           int =               1,
+        scope:          Scope =  Scope.SAMPLE_WISE,
+        batch_size:     int =    128,
+        seed:           int =    1,
         **kwargs
     ):
         """# Instantiate Curriculum.
@@ -42,21 +37,19 @@ class Curriculum(BatchSampler):
             * train_data    (t_Dataset):    Dataset split whose samples will be ordered.
             * metric_id     (str):          Metric by which samples will be ranked.
             * rank_id       (str):          Ranking scheme being applied to metric scores.
-            * scope         (Scope):        Scope over which ranking is applied. Defaults to 
+            * scope         (Scope):        Scope over which ranking is applied. Defaults to
                                             Scope.SAMPLE_WISE.
-            * policy_id     (str | None):   Identifier of dynamic curriculum policy.
             * batch_size    (int):          Number of samples per batch. Defaults to 128.
             * seed          (int):          Random number generation seed. Defaults to 1.
         """
         # Define properties.
-        self._dataset_id_:  str =               dataset_id
-        self._train_data_:  t_Dataset =         train_data
-        self._metric_id_:   str =               str(metric_id)
-        self._rank_id_:     str =               str(rank_id)
-        self._scope_:       Scope =             scope
-        self._policy_id_:   Optional[str] =     policy_id
-        self._batch_size_:  int =               int(batch_size)
-        self._seed_:        int =               int(seed)
+        self._dataset_id_:  str =       dataset_id
+        self._train_data_:  t_Dataset = train_data
+        self._metric_id_:   str =       str(metric_id)
+        self._rank_id_:     str =       str(rank_id)
+        self._scope_:       Scope =     scope
+        self._batch_size_:  int =       int(batch_size)
+        self._seed_:        int =       int(seed)
 
         # Initialize batch sampler.
         super(Curriculum, self).__init__(
@@ -66,7 +59,7 @@ class Curriculum(BatchSampler):
         )
 
         # Set current set of batches as active.
-        self._active_:      List[List[int]] =   self.batches
+        self._active_:      List[List[int]] = self.batches
 
     # PROPERTIES ===================================================================================
 
@@ -76,18 +69,6 @@ class Curriculum(BatchSampler):
         return  (
                     self._sample_wise_rank_() if self._scope_ == \
                     Scope.SAMPLE_WISE else self._batch_wise_rank_()
-                )
-
-    @cached_property
-    def policy(self) -> Optional[Policy]:
-        """# Curriculum Policy"""
-        # If no policy is defined, return nothing.
-        if self._policy_id_ is None: return None
-
-        # Otherwise, load policy from registry.
-        return  POLICY_REGISTRY.load_policy(
-                    policy_id =     self._policy_id_,
-                    total_batches = len(self.batches)
                 )
 
     @cached_property
@@ -102,6 +83,15 @@ class Curriculum(BatchSampler):
                 )
 
     @property
+    def serial(self) -> Dict[str, Any]:
+        """# Curriculum Serialization"""
+        return  {
+                    "metric_id":    self._metric_id_,
+                    "rank_id":      self._rank_id_,
+                    "scope":        self._scope_
+                }
+
+    @property
     def train_loader(self) -> DataLoader:
         """# Train Split Data Loader"""
         return  DataLoader(
@@ -114,12 +104,12 @@ class Curriculum(BatchSampler):
 
     def set_order(self,
         order:  List[int]
-    ) -> None:  
+    ) -> None:
         """# Set Active Batch Ordering.
 
         ## Args:
-            * order (List[int]):    Ordered list of batch indices to expose. Values outside of the 
-                                    valid range are dropped. 
+            * order (List[int]):    Ordered list of batch indices to expose. Values outside of the
+                                    valid range are dropped.
         """
         # Clamp to valid range.
         total:          int =       len(self.batches)
@@ -130,27 +120,6 @@ class Curriculum(BatchSampler):
 
         # Apply ordering.
         self._active_:  List[int] = [self.batches[i] for i in valid_order]
-
-    def step(self,
-        progress:       Progress,
-        budget:         Budget,
-        observations:   List[Observation]
-    ) -> None:
-        """# Advance Policy & Apply Updated Batch Ordering.
-
-        ## Args:
-            * progress      (Progress):             Current training progress.
-            * budget        (Budget):               Budget against which progress is interpreted.
-            * observations  (List[Observation]):    Signal values observed since last step.
-
-        ## Returns:
-            * List[int]:    Next ordered list of batch indices to expose.
-        """
-        # If there is no policy in effect, this is a no-op.
-        if self.policy is None: return
-
-        # Otherwise, advance policy.
-        self.set_order(self.policy.step(progress, budget, observations))
 
     # HELPERS ======================================================================================
 

@@ -31,6 +31,7 @@ class EdgeDensityConfig(MetricConfig):
         ## Args:
             * parser    (ArgumentParser):   Parser to whom arguments will be attributed.
         """
+        # Define --low argument.
         parser.add_argument(
             "--low", "-L",
             dest =      "low",
@@ -39,6 +40,7 @@ class EdgeDensityConfig(MetricConfig):
             help =      """Canny low theshold. Defaults to 100."""
         )
 
+        # Define --high argument.
         parser.add_argument(
             "--high", "-H",
             dest =      "high",
@@ -46,3 +48,6 @@ class EdgeDensityConfig(MetricConfig):
             default =   200,
             help =      """Canny high threshold. Defaults to 200."""
         )
+
+        # Define generic metric arguments.
+        super(EdgeDensityConfig, self)._define_arguments_(parser = parser)

@@ -31,4 +31,5 @@ class SpatialFrequencyConfig(MetricConfig):
         ## Args:
             * parser    (ArgumentParser):   Parser to whom arguments will be attributed.
         """
-        pass
+        # Define generic metric arguments.
+        super(SpatialFrequencyConfig, self)._define_arguments_(parser = parser)

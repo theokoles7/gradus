@@ -7,11 +7,12 @@
 set -uo pipefail
 
 NETWORKS=(resnet-18 resnet-34 resnet-50 resnet-101 resnet-152 vgg-11 vgg-13 vgg-16 vgg-19)
+# DATASETS=(cifar-10 cifar-100 imagenet-1k)
 DATASETS=(cifar-10 cifar-100)
 METRICS=(color-variance compression-ratio edge-density spatial-frequency wavelet-energy wavelet-entropy)
 RANKS=(ascending descending)
-SCOPE=(sample-wise batch-wise)
 EPOCHS=100
+SEEDS=(1 2 3)
 
 FAILED=()
 
@@ -19,17 +20,19 @@ for network in "${NETWORKS[@]}"; do
     for dataset in "${DATASETS[@]}"; do
         for metric in "${METRICS[@]}"; do
             for rank in "${RANKS[@]}"; do
+                for seed in "${SEEDS[@]}"; do
 
-                label="${network} / ${dataset} / ${metric} / ${rank}"
-                echo "=== Running: ${label} ==="
+                    label="${network} / ${dataset} / static / ${metric} / ${rank} / seed=${seed}"
+                    echo "=== Running: ${label} ==="
 
-                gradus train --epochs "${EPOCHS}" --seed 2 "${network}" "${dataset}" static "${metric}" "${rank}"
+                    gradus train --epochs "${EPOCHS}" --seed "${seed}" "${network}" "${dataset}" static "${metric}" "${rank}"
 
-                if [ $? -ne 0 ]; then
-                    echo "!!! FAILED: ${label}"
-                    FAILED+=("${label}")
-                fi
+                    if [ $? -ne 0 ]; then
+                        echo "!!! FAILED: ${label}"
+                        FAILED+=("${label}")
+                    fi
 
+                done
             done
         done
     done

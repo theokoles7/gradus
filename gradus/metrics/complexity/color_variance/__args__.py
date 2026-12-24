@@ -31,4 +31,5 @@ class ColorVarianceConfig(MetricConfig):
         ## Args:
             * parser    (ArgumentParser):   Parser to whom arguments will be attributed.
         """
+        # Define generic metric arguments.
         super(ColorVarianceConfig, self)._define_arguments_(parser = parser)
