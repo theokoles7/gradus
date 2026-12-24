@@ -1,13 +1,13 @@
 """# gradus.configuration.command_config
 
-Command configuration & parsing handler implementation.
+Abstract command configuration & argument handling protocol.
 """
 
 __all__ = ["CommandConfig"]
 
 from typing                         import Optional
 
-from gradus.configuration.protocol  import Config
+from gradus.configuration.__base__  import Config
 
 class CommandConfig(Config):
     """# Command Configuration & Argument Handler"""
@@ -18,7 +18,7 @@ class CommandConfig(Config):
         subparser_title:    Optional[str] = None,
         subparser_help:     Optional[str] = None
     ):
-        """# Instantiate Command Configuration.
+        """# Instantiate Command Configuration & Argument Handler.
 
         ## Args:
             * name              (str):          Command identifier.

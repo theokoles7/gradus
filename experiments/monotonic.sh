@@ -1,36 +1,48 @@
-#!/bin/bash
+#!/usr/bin/env bash
+#
+# Curriculum baseline sweep: every registered network, across CIFAR-10 and CIFAR-100, using every
+# registered metric with both monotonic ranks (ascending, descending). 100 epochs each - directly
+# comparable against the plain/shuffled baselines already in results/leaderboard.csv.
 
-#==================================================================================================#
-# MONOTONIC CURRICULA EXPERIMENTS                                                                  #
-#==================================================================================================#
-# Total experiments: 768                                                                           #
-#                                                                                                  #
-# This shell script automates a comprehensive set of monotonic curriculum learning experiments by  #
-# exhaustively evaluating all combinations of experimental parameters.                             #
-#==================================================================================================#
+set -uo pipefail
 
-for dataset in cifar-10 cifar-100; do
+NETWORKS=(resnet-18 resnet-34 resnet-50 resnet-101 resnet-152 vgg-11 vgg-13 vgg-16 vgg-19)
+# DATASETS=(cifar-10 cifar-100 imagenet-1k)
+DATASETS=(cifar-10 cifar-100)
+METRICS=(color-variance compression-ratio edge-density spatial-frequency wavelet-energy wavelet-entropy)
+RANKS=(ascending descending)
+EPOCHS=100
+SEEDS=(1 2 3)
 
-    for model in resnet-18 resnet-34 resnet-50 resnet-101 vgg-11 vgg-13 vgg-16 vgg-19; do
+FAILED=()
 
-        for metric in color-variance compression-ratio edge-density spatial-frequency wavelet-energy wavelet-entropy saturation-time convergence-time; do
+for network in "${NETWORKS[@]}"; do
+    for dataset in "${DATASETS[@]}"; do
+        for metric in "${METRICS[@]}"; do
+            for rank in "${RANKS[@]}"; do
+                for seed in "${SEEDS[@]}"; do
 
-            for scope in batch-wise holistic; do
+                    label="${network} / ${dataset} / static / ${metric} / ${rank} / seed=${seed}"
+                    echo "=== Running: ${label} ==="
 
-                for rank in ascending descending; do
+                    gradus train --epochs "${EPOCHS}" --seed "${seed}" "${network}" "${dataset}" static "${metric}" "${rank}"
 
-                    for seed in 1 2 3; do
-
-                        time gradus train --epochs 100 --seed $seed $model $dataset --rank $rank --metric $metric --scope $scope
-
-                    done
+                    if [ $? -ne 0 ]; then
+                        echo "!!! FAILED: ${label}"
+                        FAILED+=("${label}")
+                    fi
 
                 done
-
             done
-
         done
-    
     done
-
 done
+
+echo
+echo "=== Curriculum baseline sweep complete ==="
+if [ ${#FAILED[@]} -gt 0 ]; then
+    echo "Failed runs (${#FAILED[@]}):"
+    printf '  - %s\n' "${FAILED[@]}"
+else
+    echo "All runs completed successfully."
+fi

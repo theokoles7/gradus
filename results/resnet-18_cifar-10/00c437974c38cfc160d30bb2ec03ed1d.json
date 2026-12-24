@@ -1,0 +1,3222 @@
+{
+  "config": {
+    "network": {
+      "id": "resnet-18"
+    },
+    "dataset": {
+      "id": "cifar-10",
+      "shuffled": true
+    },
+    "seed": 1,
+    "device": "cuda",
+    "epochs": 100
+  },
+  "summary": {
+    "final_val_accuracy": 0.9503,
+    "final_val_loss": 0.187,
+    "best_val_accuracy": 0.9511,
+    "best_epoch": 96
+  },
+  "observations": [
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 1.998,
+      "step": 1
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.2907,
+      "step": 1
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 1.6136,
+      "step": 1
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.4036,
+      "step": 1
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 1.4538,
+      "step": 2
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.4635,
+      "step": 2
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 1.2596,
+      "step": 2
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.5425,
+      "step": 2
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 1.1386,
+      "step": 3
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.5912,
+      "step": 3
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.9672,
+      "step": 3
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.659,
+      "step": 3
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.8754,
+      "step": 4
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.6897,
+      "step": 4
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 1.1645,
+      "step": 4
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.6288,
+      "step": 4
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.7101,
+      "step": 5
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.7511,
+      "step": 5
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.8018,
+      "step": 5
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.7311,
+      "step": 5
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.6288,
+      "step": 6
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.7819,
+      "step": 6
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.6075,
+      "step": 6
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.7908,
+      "step": 6
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.5747,
+      "step": 7
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8016,
+      "step": 7
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.6405,
+      "step": 7
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.7799,
+      "step": 7
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.5412,
+      "step": 8
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.813,
+      "step": 8
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.7354,
+      "step": 8
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.7554,
+      "step": 8
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.5104,
+      "step": 9
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8256,
+      "step": 9
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.6343,
+      "step": 9
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.788,
+      "step": 9
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4954,
+      "step": 10
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8296,
+      "step": 10
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.5612,
+      "step": 10
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.812,
+      "step": 10
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4787,
+      "step": 11
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8346,
+      "step": 11
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.5754,
+      "step": 11
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.803,
+      "step": 11
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4571,
+      "step": 12
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8429,
+      "step": 12
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.5236,
+      "step": 12
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8206,
+      "step": 12
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4486,
+      "step": 13
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8455,
+      "step": 13
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.5546,
+      "step": 13
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8108,
+      "step": 13
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4322,
+      "step": 14
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8514,
+      "step": 14
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.579,
+      "step": 14
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8026,
+      "step": 14
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4228,
+      "step": 15
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8553,
+      "step": 15
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.5645,
+      "step": 15
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8132,
+      "step": 15
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4143,
+      "step": 16
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8593,
+      "step": 16
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.6517,
+      "step": 16
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.7908,
+      "step": 16
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4015,
+      "step": 17
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8635,
+      "step": 17
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.5744,
+      "step": 17
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8094,
+      "step": 17
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3896,
+      "step": 18
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8678,
+      "step": 18
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.53,
+      "step": 18
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8315,
+      "step": 18
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3914,
+      "step": 19
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8664,
+      "step": 19
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.5162,
+      "step": 19
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8264,
+      "step": 19
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3756,
+      "step": 20
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8711,
+      "step": 20
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.495,
+      "step": 20
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8322,
+      "step": 20
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3728,
+      "step": 21
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8732,
+      "step": 21
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4928,
+      "step": 21
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8381,
+      "step": 21
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3612,
+      "step": 22
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8766,
+      "step": 22
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4404,
+      "step": 22
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8512,
+      "step": 22
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3577,
+      "step": 23
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8785,
+      "step": 23
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4511,
+      "step": 23
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8502,
+      "step": 23
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3538,
+      "step": 24
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8806,
+      "step": 24
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4237,
+      "step": 24
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8566,
+      "step": 24
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3449,
+      "step": 25
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8817,
+      "step": 25
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4704,
+      "step": 25
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.842,
+      "step": 25
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3373,
+      "step": 26
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8847,
+      "step": 26
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4864,
+      "step": 26
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8377,
+      "step": 26
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.339,
+      "step": 27
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8842,
+      "step": 27
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4957,
+      "step": 27
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8345,
+      "step": 27
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3262,
+      "step": 28
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8867,
+      "step": 28
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.6834,
+      "step": 28
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.7897,
+      "step": 28
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3246,
+      "step": 29
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8893,
+      "step": 29
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.446,
+      "step": 29
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8546,
+      "step": 29
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3183,
+      "step": 30
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8922,
+      "step": 30
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.6262,
+      "step": 30
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8176,
+      "step": 30
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3083,
+      "step": 31
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8943,
+      "step": 31
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.5817,
+      "step": 31
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8228,
+      "step": 31
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.31,
+      "step": 32
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8958,
+      "step": 32
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.5491,
+      "step": 32
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8231,
+      "step": 32
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3044,
+      "step": 33
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8952,
+      "step": 33
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.469,
+      "step": 33
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8551,
+      "step": 33
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.299,
+      "step": 34
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8976,
+      "step": 34
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.461,
+      "step": 34
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8462,
+      "step": 34
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2897,
+      "step": 35
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.902,
+      "step": 35
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4329,
+      "step": 35
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8603,
+      "step": 35
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2893,
+      "step": 36
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9008,
+      "step": 36
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.385,
+      "step": 36
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8715,
+      "step": 36
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2858,
+      "step": 37
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9026,
+      "step": 37
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4665,
+      "step": 37
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8515,
+      "step": 37
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2804,
+      "step": 38
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.903,
+      "step": 38
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3782,
+      "step": 38
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8723,
+      "step": 38
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2704,
+      "step": 39
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9067,
+      "step": 39
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4247,
+      "step": 39
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8619,
+      "step": 39
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.266,
+      "step": 40
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9091,
+      "step": 40
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4138,
+      "step": 40
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8624,
+      "step": 40
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2649,
+      "step": 41
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.909,
+      "step": 41
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3967,
+      "step": 41
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8688,
+      "step": 41
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2592,
+      "step": 42
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9124,
+      "step": 42
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3869,
+      "step": 42
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8721,
+      "step": 42
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2575,
+      "step": 43
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9116,
+      "step": 43
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4175,
+      "step": 43
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8663,
+      "step": 43
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2447,
+      "step": 44
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9151,
+      "step": 44
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3987,
+      "step": 44
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.872,
+      "step": 44
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2408,
+      "step": 45
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9182,
+      "step": 45
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3774,
+      "step": 45
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8708,
+      "step": 45
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2392,
+      "step": 46
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9179,
+      "step": 46
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3688,
+      "step": 46
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8813,
+      "step": 46
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2326,
+      "step": 47
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9196,
+      "step": 47
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4244,
+      "step": 47
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8642,
+      "step": 47
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2312,
+      "step": 48
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9187,
+      "step": 48
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.454,
+      "step": 48
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8583,
+      "step": 48
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2219,
+      "step": 49
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9238,
+      "step": 49
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3595,
+      "step": 49
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8834,
+      "step": 49
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2122,
+      "step": 50
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9281,
+      "step": 50
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4085,
+      "step": 50
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8701,
+      "step": 50
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2069,
+      "step": 51
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9292,
+      "step": 51
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.425,
+      "step": 51
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8653,
+      "step": 51
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2015,
+      "step": 52
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.931,
+      "step": 52
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3208,
+      "step": 52
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8963,
+      "step": 52
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1995,
+      "step": 53
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9314,
+      "step": 53
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.4636,
+      "step": 53
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8556,
+      "step": 53
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1934,
+      "step": 54
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9336,
+      "step": 54
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3486,
+      "step": 54
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.889,
+      "step": 54
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1829,
+      "step": 55
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9369,
+      "step": 55
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3726,
+      "step": 55
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8791,
+      "step": 55
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1767,
+      "step": 56
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9393,
+      "step": 56
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3469,
+      "step": 56
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8849,
+      "step": 56
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1681,
+      "step": 57
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9429,
+      "step": 57
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2904,
+      "step": 57
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9048,
+      "step": 57
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1666,
+      "step": 58
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9435,
+      "step": 58
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3043,
+      "step": 58
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9023,
+      "step": 58
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1587,
+      "step": 59
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9454,
+      "step": 59
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3184,
+      "step": 59
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9006,
+      "step": 59
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.152,
+      "step": 60
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9474,
+      "step": 60
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3346,
+      "step": 60
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8932,
+      "step": 60
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1476,
+      "step": 61
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9486,
+      "step": 61
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3166,
+      "step": 61
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9016,
+      "step": 61
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1406,
+      "step": 62
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9524,
+      "step": 62
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3486,
+      "step": 62
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.8905,
+      "step": 62
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.131,
+      "step": 63
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9549,
+      "step": 63
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3078,
+      "step": 63
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9041,
+      "step": 63
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1229,
+      "step": 64
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9575,
+      "step": 64
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3152,
+      "step": 64
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9019,
+      "step": 64
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1217,
+      "step": 65
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9585,
+      "step": 65
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3132,
+      "step": 65
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9042,
+      "step": 65
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1116,
+      "step": 66
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9627,
+      "step": 66
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2961,
+      "step": 66
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9077,
+      "step": 66
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1076,
+      "step": 67
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9635,
+      "step": 67
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3001,
+      "step": 67
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9102,
+      "step": 67
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1022,
+      "step": 68
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9653,
+      "step": 68
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3385,
+      "step": 68
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9,
+      "step": 68
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0928,
+      "step": 69
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9685,
+      "step": 69
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2777,
+      "step": 69
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.915,
+      "step": 69
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0844,
+      "step": 70
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9703,
+      "step": 70
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.308,
+      "step": 70
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9065,
+      "step": 70
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0763,
+      "step": 71
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9746,
+      "step": 71
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3259,
+      "step": 71
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9021,
+      "step": 71
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0727,
+      "step": 72
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9756,
+      "step": 72
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.3068,
+      "step": 72
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9067,
+      "step": 72
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0657,
+      "step": 73
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9772,
+      "step": 73
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2812,
+      "step": 73
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9178,
+      "step": 73
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0599,
+      "step": 74
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9801,
+      "step": 74
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2485,
+      "step": 74
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9253,
+      "step": 74
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0537,
+      "step": 75
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9813,
+      "step": 75
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.254,
+      "step": 75
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9288,
+      "step": 75
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0448,
+      "step": 76
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9859,
+      "step": 76
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2789,
+      "step": 76
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.924,
+      "step": 76
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0425,
+      "step": 77
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9862,
+      "step": 77
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.249,
+      "step": 77
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9312,
+      "step": 77
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.034,
+      "step": 78
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9893,
+      "step": 78
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2534,
+      "step": 78
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9302,
+      "step": 78
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0289,
+      "step": 79
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9906,
+      "step": 79
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2287,
+      "step": 79
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9366,
+      "step": 79
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0247,
+      "step": 80
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9923,
+      "step": 80
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2575,
+      "step": 80
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9289,
+      "step": 80
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0213,
+      "step": 81
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9934,
+      "step": 81
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2239,
+      "step": 81
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9387,
+      "step": 81
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0153,
+      "step": 82
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.996,
+      "step": 82
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2264,
+      "step": 82
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9386,
+      "step": 82
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0129,
+      "step": 83
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9963,
+      "step": 83
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2146,
+      "step": 83
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9434,
+      "step": 83
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0099,
+      "step": 84
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9974,
+      "step": 84
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2133,
+      "step": 84
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.944,
+      "step": 84
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0078,
+      "step": 85
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9981,
+      "step": 85
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2038,
+      "step": 85
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9477,
+      "step": 85
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0057,
+      "step": 86
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9989,
+      "step": 86
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2021,
+      "step": 86
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9482,
+      "step": 86
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0056,
+      "step": 87
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9988,
+      "step": 87
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.2001,
+      "step": 87
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9477,
+      "step": 87
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0049,
+      "step": 88
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9991,
+      "step": 88
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1974,
+      "step": 88
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9497,
+      "step": 88
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0042,
+      "step": 89
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9992,
+      "step": 89
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1895,
+      "step": 89
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9501,
+      "step": 89
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0033,
+      "step": 90
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9996,
+      "step": 90
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1927,
+      "step": 90
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9493,
+      "step": 90
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0038,
+      "step": 91
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9994,
+      "step": 91
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1963,
+      "step": 91
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9489,
+      "step": 91
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.003,
+      "step": 92
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9997,
+      "step": 92
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1891,
+      "step": 92
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9499,
+      "step": 92
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0029,
+      "step": 93
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9996,
+      "step": 93
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1889,
+      "step": 93
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9492,
+      "step": 93
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0029,
+      "step": 94
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9997,
+      "step": 94
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1873,
+      "step": 94
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.95,
+      "step": 94
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0027,
+      "step": 95
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9997,
+      "step": 95
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1866,
+      "step": 95
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9501,
+      "step": 95
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0026,
+      "step": 96
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9999,
+      "step": 96
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1866,
+      "step": 96
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9511,
+      "step": 96
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0024,
+      "step": 97
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9999,
+      "step": 97
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1874,
+      "step": 97
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9511,
+      "step": 97
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0025,
+      "step": 98
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9998,
+      "step": 98
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1869,
+      "step": 98
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9499,
+      "step": 98
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0025,
+      "step": 99
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9999,
+      "step": 99
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.1855,
+      "step": 99
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9503,
+      "step": 99
+    },
+    {
+      "signal": {
+        "id": "train_loss",
+        "unit": "epochs"
+      },
+      "value": 0.0026,
+      "step": 100
+    },
+    {
+      "signal": {
+        "id": "train_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9997,
+      "step": 100
+    },
+    {
+      "signal": {
+        "id": "val_loss",
+        "unit": "epochs"
+      },
+      "value": 0.187,
+      "step": 100
+    },
+    {
+      "signal": {
+        "id": "val_accuracy",
+        "unit": "epochs"
+      },
+      "value": 0.9503,
+      "step": 100
+    }
+  ]
+}

@@ -37,7 +37,7 @@ def generate_samples_entry_point(
     # Resolve output path.
     output_path:    Path =      Path(output_path); output_path.mkdir(parents = True, exist_ok = True)
 
-    # Create solid black & white images.
+    # Create solid, single-color images.
     Image.fromarray(full( (size, size, 3), [  0,   0,   0], dtype = uint8)).save(output_path / "solid_black.png")
     Image.fromarray(full( (size, size, 3), [255, 255, 255], dtype = uint8)).save(output_path / "solid_white.png")
     Image.fromarray(full( (size, size, 3), [255,   0,   0], dtype = uint8)).save(output_path / "solid_red.png")

@@ -1,4 +1,4 @@
-"""# gradus.networks.vgg.vgg_11
+"""# gradus.networks.vgg.vgg_11.base
 
 VGG-11 neural network implementation.
 """
@@ -43,7 +43,7 @@ class VGG11(VGG):
 
         # Initialize network.
         super(VGG11, self).__init__(
-            id =            "vgg-11",
+            network_id =    "vgg-11",
             layer_config =  layer_config,
             input_shape =   input_shape,
             num_classes =   num_classes,

@@ -5,53 +5,37 @@ Neural network registry system implementation.
 
 __all__ = ["NetworkRegistry"]
 
-from typing                         import Dict, override
+from typing                                     import override, TYPE_CHECKING
 
-from torch.nn                       import Module
+from gradus.registration.entries                import NetworkEntry
+from gradus.registration.registries.__base__    import Registry
 
-from gradus.registration.core       import Registry
-from gradus.registration.entries    import NetworkEntry
+if TYPE_CHECKING: from gradus.networks          import NetworkT
 
-class NetworkRegistry(Registry):
+class NetworkRegistry(Registry[NetworkEntry]):
     """# Neural Network Registration System"""
 
     def __init__(self):
-        """# Instantiate Neural Network Registry System"""
-        # Initialize registry.
+        """# Instantiate Neural Network Registration System."""
         super(NetworkRegistry, self).__init__(id = "networks")
 
-    # PROPERTIES ===================================================================================
-
-    @override
-    @property
-    def entries(self) -> Dict[str, NetworkEntry]:
-        """# Registered Neural Network Entries"""
-        return self._entries_.copy()
-    
     # METHODS ======================================================================================
 
     def load_network(self,
         network_id: str,
         *args,
         **kwargs
-    ) -> Module:
-        """# Load & Instantiate Neural Network.
+    ) -> "NetworkT":
+        """# Load & Instantiate Registered Neural Network.
 
         ## Args:
-            * network_id    (str):  Name of neural network being loaded.
+            * network_id    (str):  Identifier of neural network being loaded.
 
         ## Returns:
-            * Module:   Neural network instantiated with provided arguments.
+            * NetworkT: Network instantiated with provided arguments.
         """
-        # Query for registered neural network.
-        entry:  NetworkEntry =  self.get_entry(entry_id = network_id)
+        return self.get_entry(entry_id = network_id).cls(*args, **kwargs)
 
-        # Debug loading.
-        self.__logger__.debug(f"Loading {network_id}: {kwargs}")
-
-        # Load neural network.
-        return entry.cls(*args, **kwargs)
-    
     # HELPERS ======================================================================================
 
     @override
@@ -62,22 +46,3 @@ class NetworkRegistry(Registry):
             * NetworkEntry: New neural network entry instance.
         """
         return NetworkEntry(**kwargs)
-    
-    # DUNDERS ======================================================================================
-
-    @override
-    def __getitem__(self,
-        network_id: str
-    ) -> NetworkEntry:
-        """# Query Registered Neural Networks.
-
-        ## Args:
-            * network_id    (str):  Identifier of neural network being queried.
-
-        ## Raises:
-            * EntryNotFoundError:   If network queried is not registered.
-
-        ## Returns:
-            * NetworkEntry: Neural network entry, if registered.
-        """
-        return self.get_entry(entry_id = network_id)

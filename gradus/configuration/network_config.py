@@ -1,6 +1,6 @@
 """# gradus.configuration.network_config
 
-Neural network configuration & argument parsing hander implementation.
+Abstract network configuration & argument handling protocol.
 """
 
 __all__ = ["NetworkConfig"]
@@ -8,7 +8,7 @@ __all__ = ["NetworkConfig"]
 from argparse                       import ArgumentParser
 from typing                         import override
 
-from gradus.configuration.protocol  import Config
+from gradus.configuration.__base__  import Config
 
 class NetworkConfig(Config):
     """# Neural Network Configuration & Argument Handler"""
@@ -17,18 +17,18 @@ class NetworkConfig(Config):
         name:   str,
         help:   str
     ):
-        """# Instantiate Neural Network Configuration.
-        
+        """# Instantiate Neural Network Configuration & Argument Handler.
+
         ## Args:
-            * name  (str):  Neural network identifier.
+            * name  (str):  Network identifier.
             * help  (str):  Description of neural network.
         """
         # Initialize configuration.
         super(NetworkConfig, self).__init__(
             parser_id =         name,
             parser_help =       help,
-            subparser_title =   f"dataset-id",
-            subparser_help =    f"Dataset with which neural network will operate."
+            subparser_title =   "dataset-id",
+            subparser_help =    """Dataset on which neural network will operate."""
         )
 
     # HELPERS ======================================================================================
@@ -42,27 +42,28 @@ class NetworkConfig(Config):
         ## Args:
             * parser    (ArgumentParser):   Parser to whom arguments will be attributed.
         """
+        # Deferred imports.
         from argparse               import _ArgumentGroup, _SubParsersAction
 
+        # Import dataset registry.
         from gradus.registration    import DATASET_REGISTRY
-        
-        # ARTIFACTS --------------------------------------------------------------------------------
+
+        # Declare artifcts group.
         artifacts:  _ArgumentGroup =    parser.add_argument_group(
                                             title =         "Artifacts",
-                                            description =   """Artifact management."""
+                                            description =   """Model artifact management."""
                                         )
-        
+
         artifacts.add_argument(
             "--weights-path",
             dest =      "weights_path",
             type =      str,
             default =   ".cache/weights",
-            help =      """Path to directory to/from which model checkpoint files can be 
-                        saved/loaded. Defaults to "./.cache/weights/"."""
+            help =      """Path at/from which model checkpoint file will be written/retrieved."""
         )
 
         # Create sub-parser.
         subparser:  _SubParsersAction = self._create_subparser_(parser = parser)
 
-        # Register datasets as sub-command.
+        # Register datasets.
         DATASET_REGISTRY.register_configurations(subparser = subparser)

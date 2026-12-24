@@ -3,13 +3,15 @@
 Argument definitions & parsing for CIFAR-10 dataset.
 """
 
+__all__ = ["CIFAR10Config"]
+
 from gradus.configuration   import DatasetConfig
 
 class CIFAR10Config(DatasetConfig):
-    """# CIFAR-10 Dataset Configuration"""
+    """# CIFAR-10 Dataset Configuration & Argument Handler"""
 
     def __init__(self):
-        """# Instantiate CIFAR-10 Dataset Configuration."""
+        """# Instantiate CIFAR-10 Dataset Configuration & Argument Handler."""
         # Initialize configuration.
         super(CIFAR10Config, self).__init__(
             name =  "cifar-10",

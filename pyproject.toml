@@ -1,31 +1,28 @@
 [build-system]
-requires =          ["setuptools>=61.0"]
+requires =          ["setuptools"]
 build-backend =     "setuptools.build_meta"
 
 [project]
 name =              "gradus"
-version =           "1.1.2"
-description =       "Experiments in quantifying image complexity and determining the efficacy of curriculum learning in image classification tasks."
+version = "1.0.0"
+description =       "Experiments in quantifying image complexity and determining the efficacy of curriculum learning in image classification."
 authors =           [
-                        { name = "Gabriel C. Trahan",   email = "gabriel.trahan1@louisiana.edu" },
-                        { name = "MD Mustakin Alam",    email = "md-mustaking.alam@louisiana.edu"},
-                        { name = "Kameron P. Duhon",    email = "kameron.duhon1@louisiana.edu" }
+                        {name = "Gabriel C. Trahan",    email = "gabriel.trahan1@louisiana.edu"},
+                        {name = "MD Mustakin Alam",     email = "md-mustakin.alam1@louisiana.edu"},
+                        {name = "Kameron P. Duhon",     email = "kameron.duhon1@louisiana.edu"}
                     ]
 license =           { text = "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007" }
-requires-python =   ">=3.10"
+requires-python =   ">=3.12"
 dynamic =           ["readme"]
 
 dependencies =      [
-                        "matplotlib",
+                        "datasets[vision]",
+                        "huggingface_hub",
                         "numpy",
                         "opencv-python",
                         "pandas",
                         "Pillow",
-                        "pyarrow",
                         "PyWavelets",
-                        "scikit-learn",
-                        "seaborn",
-                        "setuptools",
                         "torch",
                         "torchvision",
                         "tqdm",
@@ -37,10 +34,10 @@ classifiers =       [
                         "Intended Audience :: Developers",
                         "Operating System :: OS Independent",
                         "Programming Language :: Python :: 3",
-                        "Programming Language :: Python :: 3.10",
-                        "Programming Language :: Python :: 3.11",
                         "Programming Language :: Python :: 3.12",
                         "Programming Language :: Python :: 3.13",
+                        "Programming Language :: Python :: 3.14",
+                        "Programming Language :: Python :: 3.15",
                     ]
 
 [project.optional-dependencies]
@@ -55,6 +52,12 @@ Homepage =          "https://github.com/theokoles7/gradus"
 [project.scripts]
 gradus =            "gradus.__main__:gradus_entry_point"
 
+[tool.pytest.ini_options]
+testpaths =         ["gradus", "__test__"]
+python_files =      ["__test__.py", "test_*"]
+python_classes =    ["Test*"]
+python_functions =  ["test_*"]
+
 # ----------------------------
 # setuptools-specific config
 # ----------------------------
@@ -68,10 +71,3 @@ include =           ["gradus*"]
 
 [tool.setuptools.dynamic]
 readme =            { file = ["README.md"], content-type = "text/markdown" }
-
-# ----------------------------
-# semversioner config
-# ----------------------------
-
-[tool.semversioner]
-current_version =   "0.0.0"

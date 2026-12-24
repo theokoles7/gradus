@@ -1,6 +1,6 @@
 """# gradus.networks.resnet.resnet_152
 
-Residual Network (152 layers) module.
+152-layer residual neural network module.
 """
 
 __all__ = ["ResNet152"]

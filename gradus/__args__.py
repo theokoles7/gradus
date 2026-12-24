@@ -1,18 +1,16 @@
 """# gradus.args
 
-Argument definitions & parsing for Gradus application.
+Argument definitions & parsing for Gradus CLI.
 """
 
 __all__ = ["parse_gradus_arguments"]
 
-from argparse               import _ArgumentGroup, ArgumentParser, Namespace, _SubParsersAction
-from typing                 import Optional, Sequence
-
-from gradus.registration    import COMMAND_REGISTRY
+from argparse   import _ArgumentGroup, ArgumentParser, Namespace, _SubParsersAction
+from typing     import Optional, Sequence
 
 def parse_gradus_arguments(
-    args:       Optional[Sequence[str]] =   None,
-    namespace:  Optional[Namespace] =       None
+        args:       Optional[Sequence[str]] =   None,
+        namespace:  Optional[Namespace] =       None
 ) -> Namespace:
     """# Parse Gradus Arguments.
 
@@ -21,7 +19,7 @@ def parse_gradus_arguments(
         * namespace (Namespace | None):     Mapping of arguments to their values.
 
     ## Returns:
-        * Namespace:    Mapping of arguments & their values.
+        * Namespace:    Mapping of parsed arguments & their values.
     """
     # Initialize parser.
     parser:     ArgumentParser =    ArgumentParser(
@@ -31,8 +29,8 @@ def parse_gradus_arguments(
                                                         curriculum learning in image classification 
                                                         tasks."""
                                     )
-    
-    # Initialize sub-parser.
+
+    # Initialize subparser.
     subparser:  _SubParsersAction = parser.add_subparsers(
                                         title =         "gradus-command",
                                         dest =          "gradus_command",
@@ -56,8 +54,8 @@ def parse_gradus_arguments(
         type =      str,
         choices =   ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL", "NOTSET"],
         default =   "INFO",
-        help =      """Minimum logging level (DEBUG < INFO < WARNING < ERROR < CRITICAL). 
-                    Defaults to "INFO"."""
+        help =      """Minimum logging level (DEBUG < INFO < WARNING < ERROR < CRITICAL). Defaults 
+                    to "INFO"."""
     )
 
     logging.add_argument(
@@ -79,6 +77,9 @@ def parse_gradus_arguments(
     # +============================================================================================+
     # | END ARGUMENTS                                                                              |
     # +============================================================================================+
+
+    # Import command registry.
+    from gradus.registration    import COMMAND_REGISTRY
 
     # Register commands.
     COMMAND_REGISTRY.register_configurations(subparser = subparser)

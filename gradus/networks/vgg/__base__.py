@@ -12,29 +12,30 @@ from torch.nn                   import AdaptiveAvgPool2d, BatchNorm2d, Conv2d, D
                                        MaxPool2d, Module, ReLU, Sequential
 from torch.nn.init              import constant_, kaiming_normal_, normal_
 
-from gradus.networks.protocol   import Network
+from gradus.networks.__base__   import Network
 
 class VGG(Network):
     """# VGG Neural Network"""
 
     def __init__(self,
-        id:             str,
+        network_id:     str,
         layer_config:   List[Union[int, str]],
         input_shape:    Tuple[int, ...],
         num_classes:    int,
-        batch_norm:     bool =              True
+        batch_norm:     bool =                  True,
+        **kwargs
     ):
         """# Instantiate VGG Neural Network.
 
         ## Args:
-            * id            (str):              Network identifier.
+            * network_id    (str):              Network identifier.
             * config        (List[int | str]):  VGG layer configuration.
             * input_shape   (Tuple[int]):       Shape of input samples.
             * num_classes   (int):              Number of classes (output logits).
             * batch_norm    (bool):             Use batch normalization. Defaults to True.
         """
         # Initialize module.
-        super(VGG, self).__init__(network_id = id)
+        super(VGG, self).__init__(network_id = network_id)
 
         # If input size is 64 or less, we'll use smaller convolution on first layer.
         self._small_stem_:  bool =              input_shape[1] <= 64

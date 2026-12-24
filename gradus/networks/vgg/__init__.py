@@ -4,7 +4,6 @@ VGG (Visual Geometry Group) network architectures.
 """
 
 __all__ =   [
-                # Networks
                 "VGG11",
                 "VGG13",
                 "VGG16",

@@ -5,34 +5,27 @@ Metric registry system implementation.
 
 __all__ = ["MetricRegistry"]
 
-from typing                         import Any, Dict, List, override, TYPE_CHECKING
+from typing                                     import Any, Dict, List, override
 
-from torch                          import Tensor
+from torch                                      import Tensor
 
-from gradus.registration.core       import Registry
-from gradus.registration.entries    import MetricEntry
+from gradus.registration.entries                import MetricEntry
+from gradus.registration.registries.__base__    import Registry
 
-class MetricRegistry(Registry):
-    """# Metric Registry System"""
+class MetricRegistry(Registry[MetricEntry]):
+    """# Metric Registration System"""
 
     def __init__(self):
-        """# Instantiate Metric Registry System"""
-        super(MetricRegistry, self).__init__(id = "curricula.metrics")
+        """# Instantiate Metric Registration System."""
+        super(MetricRegistry, self).__init__(id = "metrics")
 
-    # PROPERTIES ===================================================================================
-
-    @property
-    def entries(self) -> Dict[str, MetricEntry]:
-        """# Registered Metric Entries"""
-        return self._entries_.copy()
-    
     # METHODS ======================================================================================
 
     def compute(self,
         metric_id:  str,
         sample:     Tensor
     ) -> Any:
-        """# Compute Registered Metric.
+        """# Compute Registerd Metric.
 
         ## Args:
             * metric_id (str):      Identifier of metric being computed.
@@ -60,7 +53,7 @@ class MetricRegistry(Registry):
                     metric_id: self.get_entry(entry_id = metric_id).cls(sample).value
                     for metric_id in self.list_entries(filter_by = filter_by)
                 }
-    
+
     # HELPERS ======================================================================================
 
     @override
@@ -71,19 +64,3 @@ class MetricRegistry(Registry):
             * MetricEntry:  New metric entry instance.
         """
         return MetricEntry(**kwargs)
-
-    # DUNDERS ======================================================================================
-
-    @override
-    def __getitem__(self,
-        metric_id:  str
-    ) -> MetricEntry:
-        """# Query Registered Metrics.
-
-        ## Args:
-            * metric_id (str):  Identifier of metric being queried.
-
-        ## Returns:
-            * MetricEntry:  Metric entry, if registered.
-        """
-        return self.get_entry(entry_id = metric_id)

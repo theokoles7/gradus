@@ -5,51 +5,39 @@ Dataset registry system implementation.
 
 __all__ = ["DatasetRegistry"]
 
-from typing                         import Dict, override, Type
+from typing                                      import override, TYPE_CHECKING
 
-from gradus.registration.core       import Registry
-from gradus.registration.entries    import DatasetEntry
+from gradus.registration.registries.__base__     import Registry
+from gradus.registration.entries                 import DatasetEntry
 
-class DatasetRegistry(Registry):
-    """# Dataset Registry System"""
+if TYPE_CHECKING:
+
+    from gradus.datasets                         import DatasetT
+
+class DatasetRegistry(Registry[DatasetEntry]):
+    """# Dataset Registration System"""
 
     def __init__(self):
-        """# Instantiate Dataset Registry System."""
-        # Initialize registry.
+        """# Instantiate Dataset Registration System."""
         super(DatasetRegistry, self).__init__(id = "datasets")
 
-    # PROPERTIES ===================================================================================
-
-    @override
-    @property
-    def entries(self) -> Dict[str, DatasetEntry]:
-        """# Registered Dataset Entries"""
-        return self._entries_.copy()
-    
     # METHODS ======================================================================================
 
     def load_dataset(self,
         dataset_id: str,
         *args,
         **kwargs
-    ) -> Type:
-        """# Load & Instantiate Dataset.
+    ) -> "DatasetT":
+        """# Load & Instantiate Registered Dataset.
 
         ## Args:
-            * dataset_id    (str):  Name of dataset being loaded.
+            * dataset_id    (str):  Identifier of dataset being loaded.
 
         ## Returns:
-            * Dataset:    Dataset instantiated with provided arguments.
+            * DatasetT: Dataset instantiated with provided arguments.
         """
-        # Query for registered dataset.
-        entry:  DatasetEntry =  self.get_entry(entry_id = dataset_id)
+        return self.get_entry(entry_id = dataset_id).cls(*args, **kwargs)
 
-        # Debug loading.
-        self.__logger__.debug(f"Loading {dataset_id}: {kwargs}")
-
-        # Load dataset.
-        return entry.cls(*args, **kwargs)
-    
     # HELPERS ======================================================================================
 
     @override
@@ -60,22 +48,3 @@ class DatasetRegistry(Registry):
             * DatasetEntry: New dataset entry instance.
         """
         return DatasetEntry(**kwargs)
-
-    # DUNDERS ======================================================================================
-
-    @override
-    def __getitem__(self,
-        dataset_id: str
-    ) -> DatasetEntry:
-        """# Query Registered Commands.
-
-        ## Args:
-            * dataset_id    (str):  Identifier of dataset being queried.
-
-        ## Raises:
-            * EntryNotFoundError:   If dataset queried is not registered.
-
-        ## Returns:
-            * DatasetEntry: Dataset entry, if registered.
-        """
-        return self.get_entry(entry_id = dataset_id)

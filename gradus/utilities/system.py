@@ -5,11 +5,9 @@ Utility functions for system/hardware information and management.
 
 __all__ =   [
                 "determine_device",
-                "get_system_core_count",
                 "set_seed",
             ]
 
-from os                 import cpu_count
 from random             import seed as r_seed
 from typing             import Literal, Union
 
@@ -37,19 +35,6 @@ def determine_device(
 
     # If CUDA, is not available, we're using CPU.
     return t_device("cpu")
-
-
-def get_system_core_count() -> int:
-    """# Get System Core Count.
-
-    ## Returns:
-        * (int):  Number of available CPU cores.
-    """
-    # Count cores.
-    try:                return cpu_count() or 1
-
-    # Should any complications arise, default to 1.
-    except Exception:   return 1
     
 
 def set_seed(

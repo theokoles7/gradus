@@ -1,6 +1,6 @@
 """# gradus.commands.score_dataset.args
 
-Argument definitions & parsing for score-dataset command.
+Argument definitions & parsing for `score-dataset` command.
 """
 
 __all__ = ["ScoreDatasetConfig"]
@@ -11,14 +11,14 @@ from typing                 import override
 from gradus.configuration   import CommandConfig
 
 class ScoreDatasetConfig(CommandConfig):
-    """# Dataset Analysis Configuration"""
+    """# Dataset Scoring Command Configuration"""
 
     def __init__(self):
-        """# Instantiate Dataset Analysis Command Configuration."""
+        """# Instantiate Dataset Scoring Command Configuration."""
         # Initialize configuration.
         super(ScoreDatasetConfig, self).__init__(
             name =              "score-dataset",
-            help =              """Analyze a dataset and compute image complexity metrics.""",
+            help =              """Compute & cache per-sample metric scores for a dataset.""",
             subparser_title =   "dataset-id",
             subparser_help =    """Identifier of dataset being scored."""
         )
@@ -29,7 +29,7 @@ class ScoreDatasetConfig(CommandConfig):
     def _define_arguments_(self,
         parser: ArgumentParser
     ) -> None:
-        """# Define Dataset Analysis Arguments.
+        """# Define Dataset Scoring Arguments.
 
         ## Args:
             * parser    (ArgumentParser):   Parser to whom arguments will be attributed.
@@ -40,7 +40,7 @@ class ScoreDatasetConfig(CommandConfig):
             "dataset_id",
             type =      str,
             choices =   DATASET_REGISTRY.list_entries(),
-            help =      """Identifier of dataset being analyzed."""
+            help =      """Identifier of dataset being scored."""
         )
 
         parser.add_argument(
@@ -50,15 +50,15 @@ class ScoreDatasetConfig(CommandConfig):
             nargs =     "+",
             choices =   METRIC_REGISTRY.list_entries() + ["all"],
             default =   ["all"],
-            help =      """Metric(s) being calculated for sample."""
+            help =      """Metric(s) to compute. Defaults to all registered metrics."""
         )
-        
+
         parser.add_argument(
             "--output-path",
             dest =      "output_path",
             type =      str,
             default =   ".cache/scores",
-            help =      """Path at which dataset analysis results will be written. Defaults to 
+            help =      """Path at which dataset scores will be written. Defaults to 
                         "./.cache/scores/"."""
         )
 
@@ -68,13 +68,4 @@ class ScoreDatasetConfig(CommandConfig):
             type =      int,
             default =   1,
             help =      """Random number generation seed. Defaults to 1."""
-        )
-
-        parser.add_argument(
-            "--device",
-            dest =      "device",
-            type =      str,
-            choices =   ["auto", "cpu", "cuda"],
-            default =   "auto",
-            help =      """Torch computation device. Defaults to "auto"."""
         )

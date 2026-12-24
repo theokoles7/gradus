@@ -8,11 +8,10 @@ __all__ =   [
                 "make_checkerboard"
             ]
 
-from typing         import Dict, Tuple
-from PIL.Image      import Image
+from typing     import Dict, Tuple
 
+from PIL.Image  import Image
 
-# COLORS ===========================================================================================
 
 constrast_pairs:    Dict[str, Tuple] =  {
                                             "black_white":      ([  0,  0,   0], [255, 255, 255]),
@@ -21,8 +20,6 @@ constrast_pairs:    Dict[str, Tuple] =  {
                                             "blue_yellow":      ([0,    0, 255], [255, 255,   0])
                                         }
 
-
-# FUNCTIONS ========================================================================================
 
 def make_checkerboard(
     size:       int,
