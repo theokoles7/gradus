@@ -1,0 +1,4 @@
+{
+  "type": "major",
+  "description": "Rewire dataset/policy/curriculum architecture, fix metric rank-id configs, update experiment scripts"
+}

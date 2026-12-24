@@ -312,6 +312,7 @@ resnet-50,cifar-10,False,edge-density,ascending,sample-wise,,1,100,9a79e5fbb8fd4
 resnet-50,cifar-10,,,,,pacing,1,100,9d3f88251156edb099e276693c296322,0.8901,0.4798,0.9207,96,root-p,0.01,2.0,edge-density,ascending,sample-wise
 resnet-50,cifar-10,,,,,pacing,2,100,a133fa14d97aa2a6da22f5f54ea6b9d0,0.9158,0.3701,0.9248,91,root-p,0.01,2.0,color-variance,ascending,sample-wise
 resnet-50,cifar-10,,,,,pacing,1,100,be0c3a8bec19dde3062804fd0b4314ff,0.9018,0.4217,0.913,94,root-p,0.01,2.0,edge-density,descending,sample-wise
+resnet-50,cifar-10,,,,,pacing,3,100,d00f4dfafc23425fff2227ff80d65a7f,0.8997,0.437,0.9163,93,root-p,0.01,2.0,spatial-frequency,ascending,sample-wise
 resnet-50,cifar-10,False,wavelet-energy,descending,sample-wise,,1,100,d86fc4955294fa648a0178692036ba9d,0.9005,0.4304,0.9138,86,,,,,,
 resnet-50,cifar-10,,,,,pacing,1,100,eaa74d208aea918c58ade0b7dd60708f,0.8942,0.4621,0.911,90,root-p,0.01,2.0,compression-ratio,descending,sample-wise
 resnet-50,cifar-10,,,,,pacing,3,100,eaeab410aaa1783ebadfccebaad138a1,0.8853,0.5103,0.9194,96,root-p,0.01,2.0,edge-density,ascending,sample-wise
