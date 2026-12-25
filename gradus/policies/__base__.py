@@ -46,6 +46,11 @@ class Policy(ABC):
         return self._id_
 
     @property
+    def requires_sample_losses(self) -> bool:
+        """# Whether Policy Requires Per-Sample Loss Telemetry"""
+        return False
+
+    @property
     def serial(self) -> Dict[str, Any]:
         """# Data Policy Serialization"""
         return {"id": self._id_}

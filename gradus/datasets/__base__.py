@@ -123,6 +123,15 @@ class Dataset(ABC):
                 )
 
     @property
+    def requires_sample_losses(self) -> bool:
+        """# Whether Active Policy Requires Per-Sample Loss Telemetry"""
+        # If policy is trivial, simply False.
+        if self._is_trivial_policy_(): return False
+
+        # Otherwise, allow policy to indicate.
+        return self.policy.requires_sample_losses
+
+    @property
     def serial(self) -> Dict[str, Any]:
         """# Dataset Serialization"""
         return {"id": self._id_, "policy": self.policy.serial}
