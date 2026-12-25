@@ -47,23 +47,24 @@ def train_entry_point(
     ## Returns:
         * Dict[str, Any]:   Training run summary.
     """
-    from logging                    import Logger
+    from logging                            import Logger
 
-    from torch                      import no_grad, Tensor
-    from torch.amp                  import autocast, GradScaler
-    from torch.nn.functional        import cross_entropy
-    from torch.optim                import SGD
-    from torch.optim.lr_scheduler   import CosineAnnealingLR
-    from tqdm                       import tqdm
-    from tqdm.contrib.logging       import logging_redirect_tqdm
+    from torch                              import no_grad, Tensor
+    from torch.amp                          import autocast, GradScaler
+    from torch.nn.functional                import cross_entropy
+    from torch.optim                        import SGD
+    from torch.optim.lr_scheduler           import CosineAnnealingLR
+    from tqdm                               import tqdm
+    from tqdm.contrib.logging               import logging_redirect_tqdm
 
-    from gradus.accounting          import Budget, Clock, Progress
-    from gradus.artifacts           import build_leaderboard, TrainRecord
-    from gradus.datasets            import Dataset
-    from gradus.networks            import Network
-    from gradus.registration        import DATASET_REGISTRY, NETWORK_REGISTRY
-    from gradus.telemetry           import Observation, Signal
-    from gradus.utilities           import determine_device, get_logger, set_seed
+    from gradus.accounting                  import Budget, Clock, Progress
+    from gradus.artifacts                   import build_leaderboard, TrainRecord
+    from gradus.commands.train.utilities    import sample_losses
+    from gradus.datasets                    import Dataset
+    from gradus.networks                    import Network
+    from gradus.registration                import DATASET_REGISTRY, NETWORK_REGISTRY
+    from gradus.telemetry                   import Observation, Signal
+    from gradus.utilities                   import determine_device, get_logger, set_seed
 
     # Initialize logger.
     logger:         Logger =            get_logger("train-process")
@@ -240,6 +241,23 @@ def train_entry_point(
 
             # Record epoch observations.
             train_record.record(observations)
+
+            # If active policy needs per-sample loss telemetry, evaluate the full dataset for it.
+            if dataset.requires_sample_losses: observations.append(
+                                                    Observation(
+                                                        signal =    Signal(
+                                                                        id =    "sample_losses",
+                                                                        unit =  Clock.EPOCHS
+                                                                    ),
+                                                        value =     sample_losses(
+                                                                        network =     network,
+                                                                        train_data =  dataset.train_data,
+                                                                        batch_size =  dataset.batch_size,
+                                                                        device =      device
+                                                                    ),
+                                                        step =      epoch
+                                                    )
+                                                )
 
             # Advance any active curriculum policy.
             dataset.step(
