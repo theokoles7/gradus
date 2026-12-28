@@ -8,7 +8,7 @@ __all__ = ["Dataset"]
 from abc                import ABC
 from functools          import cached_property
 from logging            import Logger
-from typing             import Any, Dict, List, Optional, Tuple
+from typing             import Any, Dict, FrozenSet, List, Optional, Tuple
 
 from torch.utils.data   import DataLoader, Dataset as t_Dataset
 
@@ -123,15 +123,6 @@ class Dataset(ABC):
                 )
 
     @property
-    def requires_sample_losses(self) -> bool:
-        """# Whether Active Policy Requires Per-Sample Loss Telemetry"""
-        # If policy is trivial, simply False.
-        if self._is_trivial_policy_(): return False
-
-        # Otherwise, allow policy to indicate.
-        return self.policy.requires_sample_losses
-
-    @property
     def serial(self) -> Dict[str, Any]:
         """# Dataset Serialization"""
         return {"id": self._id_, "policy": self.policy.serial}
@@ -140,6 +131,15 @@ class Dataset(ABC):
     def size(self) -> int:
         """# Total Sample Quantity"""
         return len(self._train_data_) + len(self._test_data_)
+
+    @property
+    def telemetry(self) -> FrozenSet[str]:
+        """# Telemetry Signal(s) Required by Policy"""
+        # If policy is trivial, no telemetry needed.
+        if self._is_trivial_policy_(): return frozenset()
+
+        # Otherwise, defer to active policy.
+        return self.policy.telemetry
 
     @property
     def test_data(self) -> t_Dataset:

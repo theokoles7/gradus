@@ -16,6 +16,7 @@ __all__ =   [
                 "PolicyRegistry",
                 "RankRegistry",
                 "ScheduleRegistry",
+                "TelemetryRegistry",
             ]
 
 from gradus.registration.registries.__base__            import Registry
@@ -28,3 +29,4 @@ from gradus.registration.registries.network_registry    import NetworkRegistry
 from gradus.registration.registries.policy_registry     import PolicyRegistry
 from gradus.registration.registries.rank_registry       import RankRegistry
 from gradus.registration.registries.schedule_registry   import ScheduleRegistry
+from gradus.registration.registries.telemetry_registry  import TelemetryRegistry

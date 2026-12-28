@@ -6,7 +6,7 @@ Abstract data policy protocol.
 __all__ = ["Policy"]
 
 from abc                import ABC, abstractmethod
-from typing             import Any, Dict, List
+from typing             import Any, Dict, FrozenSet, List
 
 from gradus.accounting  import Budget, Progress
 from gradus.telemetry   import Observation
@@ -46,14 +46,14 @@ class Policy(ABC):
         return self._id_
 
     @property
-    def requires_sample_losses(self) -> bool:
-        """# Whether Policy Requires Per-Sample Loss Telemetry"""
-        return False
-
-    @property
     def serial(self) -> Dict[str, Any]:
         """# Data Policy Serialization"""
         return {"id": self._id_}
+
+    @property
+    def telemetry(self) -> FrozenSet[str]:
+        """# Telemetry Signal(s) Required by Policy"""
+        return frozenset()
 
     # METHODS ======================================================================================
 

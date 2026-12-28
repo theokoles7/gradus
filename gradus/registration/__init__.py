@@ -12,6 +12,7 @@ __all__ =   [
                 "POLICY_REGISTRY",
                 "RANK_REGISTRY",
                 "SCHEDULE_REGISTRY",
+                "TELEMETRY_REGISTRY",
 
                 # Decorators
                 "register_command",
@@ -21,6 +22,7 @@ __all__ =   [
                 "register_policy",
                 "register_rank",
                 "register_schedule",
+                "register_telemetry",
             ]
 
 from gradus.registration.decorators import *
@@ -34,3 +36,4 @@ NETWORK_REGISTRY:   NetworkRegistry =   NetworkRegistry()
 POLICY_REGISTRY:    PolicyRegistry =    PolicyRegistry()
 RANK_REGISTRY:      RankRegistry =      RankRegistry()
 SCHEDULE_REGISTRY:  ScheduleRegistry =  ScheduleRegistry()
+TELEMETRY_REGISTRY: TelemetryRegistry = TelemetryRegistry()

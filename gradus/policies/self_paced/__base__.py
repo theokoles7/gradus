@@ -5,7 +5,8 @@ Self-paced learning policy implementation.
 
 __all__ = ["SelfPaced"]
 
-from typing                                 import Any, Dict, Iterator, List, Optional, override
+from typing                                 import Any, Dict, FrozenSet, Iterator, List, Optional, \
+                                                   override
 
 from numpy.random                           import default_rng, Generator
 from torch.utils.data                       import Dataset as t_Dataset
@@ -69,11 +70,6 @@ class SelfPaced(Policy):
     # PROPERTIES ===================================================================================
 
     @property
-    def requires_sample_losses(self) -> bool:
-        """# Whether Policy Requires Per-Sample Loss Telemetry"""
-        return True
-
-    @property
     def serial(self) -> Dict[str, Any]:
         """# Self-Paced Policy Serialization"""
         return  {
@@ -81,6 +77,11 @@ class SelfPaced(Policy):
             "warmup_epochs":    self._warmup_epochs_,
             "mu":               self._mu_
         }
+
+    @property
+    def telemetry(self) -> FrozenSet[str]:
+        """# Telemetry Signal(s) Required by Policy"""
+        return frozenset({"loss"})
 
     # METHODS ======================================================================================
 
@@ -178,7 +179,7 @@ class SelfPaced(Policy):
         if progress.epochs < self._warmup_epochs_: return list(range(self._total_samples_))
 
         # Retrieve per-sample losses observed this epoch.
-        losses: List[float] = next(o.value for o in observations if o.signal.id == "sample_losses")
+        losses: List[float] = next(o.value for o in observations if o.signal.id == "loss")
 
         # On the first post-warmup epoch, set the threshold just above the median loss - guarantees
         # more than half the samples are selected, per the paper's initialization criterion.
