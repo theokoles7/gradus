@@ -8,6 +8,8 @@ __all__ = ["Policy"]
 from abc                import ABC, abstractmethod
 from typing             import Any, Dict, FrozenSet, List
 
+from torch.utils.data   import DataLoader, Dataset as t_Dataset
+
 from gradus.accounting  import Budget, Progress
 from gradus.telemetry   import Observation
 
@@ -88,6 +90,23 @@ class Policy(ABC):
 
         # Provide batch ordering.
         return order
+
+    def train_loader(self,
+        train_data:     t_Dataset,
+        batch_size:     int,
+        max_workers:    int
+    ) -> DataLoader:
+        """# Build Train Data Loader.
+
+        ## Args:
+            * train_data    (t_Dataset):    Dataset split to load.
+            * batch_size    (int):          Number of samples per batch.
+            * max_workers   (int):          Maximum number of workers allocated to data loading.
+
+        ## Returns:
+            * DataLoader:   Policy-driven train data loader.
+        """
+        return DataLoader(dataset = train_data, batch_sampler = self, pin_memory = True)
 
     # HELPERS ======================================================================================
 

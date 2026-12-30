@@ -135,10 +135,6 @@ class Dataset(ABC):
     @property
     def telemetry(self) -> FrozenSet[str]:
         """# Telemetry Signal(s) Required by Policy"""
-        # If policy is trivial, no telemetry needed.
-        if self._is_trivial_policy_(): return frozenset()
-
-        # Otherwise, defer to active policy.
         return self.policy.telemetry
 
     @property
@@ -166,23 +162,10 @@ class Dataset(ABC):
     @cached_property
     def train_loader(self) -> DataLoader:
         """# Train Split Data Loader"""
-        # Trivial policies reuse the plain, DataLoader-native shuffling path - no reason to
-        # reimplement per-epoch reshuffling ourselves when RandomSampler already does it correctly.
-        if self._is_trivial_policy_():
-            return  DataLoader(
-                        dataset =       self._train_data_,
-                        batch_size =    self._batch_size_,
-                        num_workers =   self._max_workers_,
-                        shuffle =       self._policy_id_ == "shuffle",
-                        pin_memory =    True,
-                        drop_last =     False
-                    )
-
-        # Otherwise, let the active policy govern batch order.
-        return  DataLoader(
-                    dataset =       self._train_data_,
-                    batch_sampler = self.policy,
-                    pin_memory =    True
+        return  self.policy.train_loader(
+                    train_data =    self._train_data_,
+                    batch_size =    self._batch_size_,
+                    max_workers =   self._max_workers_
                 )
 
     @cached_property
@@ -204,25 +187,15 @@ class Dataset(ABC):
             * budget        (Budget):               Budget against which progress is interpreted.
             * observations  (List[Observation]):    Signal values observed since the last step.
         """
-        # Trivial policies never need stepping.
-        if self._is_trivial_policy_(): return
+        # Advance policy.
+        order:  List[int] = self.policy.step(
+                                progress =      progress,
+                                budget =        budget,
+                                observations =  observations
+                            )
 
-        # Advance policy, then apply its updated batch ordering.
-        order: List[int] = self.policy.step(progress = progress, budget = budget, observations = observations)
+        # Apply updated batch ordering.
         self.policy.set_order(order)
-
-    # HELPERS ======================================================================================
-
-    def _is_trivial_policy_(self) -> bool:
-        """# Active Policy is Trivial?
-
-        Trivial policies (shuffling, or static with no curriculum) require no dynamic batch
-        ordering, and are served directly by the plain DataLoader instead.
-
-        ## Returns:
-            * bool: True, if the active policy requires no dynamic batch ordering.
-        """
-        return self._policy_id_ == "shuffle" or (self._policy_id_ == "static" and self._metric_id_ is None)
 
     # DUNDERS ======================================================================================
 

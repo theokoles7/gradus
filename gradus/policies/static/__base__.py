@@ -7,7 +7,7 @@ __all__ = ["Static"]
 
 from typing                             import Any, Dict, List, Optional, override
 
-from torch.utils.data                   import Dataset as t_Dataset
+from torch.utils.data                   import DataLoader, Dataset as t_Dataset
 
 from gradus.accounting                  import Budget, Progress
 from gradus.curricula.scope             import Scope
@@ -122,6 +122,40 @@ class Static(Policy):
 
         # Apply ordering.
         self._active_:  List[List[int]] = [self._batches_[i] for i in valid_order]
+
+    @override
+    def train_loader(self,
+        train_data:     t_Dataset,
+        batch_size:     int,
+        max_workers:    int
+    ) -> DataLoader:
+        """# Build Train Data Loader.
+
+        ## Args:
+            * train_data    (t_Dataset):    Dataset split to load.
+            * batch_size    (int):          Number of samples per batch.
+            * max_workers   (int):          Maximum number of workers allocated to data loading.
+
+        ## Returns:
+            * DataLoader:   Natively-ordered train data loader, if no curriculum is in effect;
+                            otherwise the policy-driven loader.
+        """
+        # If a curriculum is in effect, let it drive batch composition.
+        if self._curriculum_ is not None: return    super(Static, self).train_loader(
+                                                        train_data =    train_data,
+                                                        batch_size =    batch_size,
+                                                        max_workers =   max_workers
+                                                    )
+
+        # Otherwise, natural (unshuffled) order via the plain DataLoader.
+        return  DataLoader(
+                    dataset =       train_data,
+                    batch_size =    batch_size,
+                    num_workers =   max_workers,
+                    shuffle =       False,
+                    pin_memory =    True,
+                    drop_last =     False
+                )
 
     # HELPERS ======================================================================================
 

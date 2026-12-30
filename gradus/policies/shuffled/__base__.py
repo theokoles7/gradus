@@ -8,7 +8,7 @@ __all__ = ["Shuffled"]
 from typing                             import Generator, List, override
 
 from numpy.random                       import default_rng
-from torch.utils.data                   import Dataset as t_Dataset
+from torch.utils.data                   import DataLoader, Dataset as t_Dataset
 
 from gradus.accounting                  import Budget, Progress
 from gradus.policies.__base__           import Policy
@@ -51,6 +51,33 @@ class Shuffled(Policy):
 
         # Define RNG.
         self._rng_: Generator = default_rng(seed = seed)
+
+    # METHODS ======================================================================================
+
+    @override
+    def train_loader(self,
+        train_data:     t_Dataset,
+        batch_size:     int,
+        max_workers:    int
+    ) -> DataLoader:
+        """# Build Train Data Loader.
+
+        ## Args:
+            * train_data    (t_Dataset):    Dataset split to load.
+            * batch_size    (int):          Number of samples per batch.
+            * max_workers   (int):          Maximum number of workers allocated to data loading.
+
+        ## Returns:
+            * DataLoader:   Natively-shuffled train data loader.
+        """
+        return  DataLoader(
+                    dataset =       train_data,
+                    batch_size =    batch_size,
+                    num_workers =   max_workers,
+                    shuffle =       True,
+                    pin_memory =    True,
+                    drop_last =     False
+                )
 
     # HELPERS ======================================================================================
 
